@@ -24,35 +24,40 @@ INSERT INTO users (user_id, username, password_hash, role, is_active, last_login
 -- 类别（DS-03）
 -- -----------------------------------------------------------------------------
 INSERT INTO category (category_id, name, description) VALUES
-(1,  '电阻',     '固定/可变电阻器'),
-(2,  '电容',     '陶瓷、电解、薄膜电容'),
-(3,  '电感',     '功率电感、共模电感'),
-(4,  '二极管',   '开关、肖特基、稳压二极管'),
-(5,  '三极管',   'BJT 双极型晶体管'),
-(6,  'MOSFET',   'N/P 沟道场效应管'),
-(7,  '集成电路', '运放、定时器、MCU、稳压器'),
-(8,  '连接器',   'USB、排针、端子'),
-(9,  '晶振',     '无源/有源晶振'),
-(10, '传感器',   '温度、湿度、气压传感器');
+(1,  '电阻',     '固定/可变电阻器|Resistor|RES'),
+(2,  '电容',     '陶瓷、电解、薄膜电容|Capacitor|CAP'),
+(3,  '电感',     '功率电感、共模电感|Inductor|IND'),
+(4,  '二极管',   '开关、肖特基、稳压二极管|Diode|DIO'),
+(5,  '三极管',   'BJT 双极型晶体管|Transistor|BJT'),
+(6,  'MOSFET',   'N/P 沟道场效应管|MOSFET|FET'),
+(7,  '集成电路', '运放、定时器、MCU、稳压器|Integrated Circuit|IC|MCU'),
+(8,  '连接器',   'USB、排针、端子|Connector|CONN'),
+(9,  '晶振',     '无源/有源晶振|Crystal|XTAL'),
+(10, '传感器',   '温度、湿度、气压传感器|Sensor|SENSOR');
 
 -- -----------------------------------------------------------------------------
 -- 厂商
 -- -----------------------------------------------------------------------------
 INSERT INTO manufacturer (manufacturer_id, name, short_name, website, created_time) VALUES
-(1,  'Texas Instruments',              'TI',      'https://www.ti.com',              '2026-09-01 08:00:00.000'),
-(2,  'STMicroelectronics',             'ST',      'https://www.st.com',              '2026-09-01 08:00:00.000'),
-(3,  'NXP Semiconductors',             'NXP',     'https://www.nxp.com',             '2026-09-01 08:00:00.000'),
-(4,  'Infineon Technologies',          'Infineon','https://www.infineon.com',        '2026-09-01 08:00:00.000'),
-(5,  'Murata Manufacturing',           'Murata',  'https://www.murata.com',          '2026-09-01 08:00:00.000'),
-(6,  'Yageo',                          'YAGEO',   'https://www.yageo.com',           '2026-09-01 08:00:00.000'),
-(7,  'Vishay Intertechnology',         'Vishay',  'https://www.vishay.com',          '2026-09-01 08:00:00.000'),
-(8,  'onsemi',                         'ON',      'https://www.onsemi.com',          '2026-09-01 08:00:00.000'),
-(9,  'Microchip Technology',           'Microchip','https://www.microchip.com',      '2026-09-01 08:00:00.000'),
-(10, 'Samsung Electro-Mechanics',      'Samsung', 'https://www.samsungsem.com',      '2026-09-01 08:00:00.000'),
-(11, 'Molex',                          'Molex',   'https://www.molex.com',           '2026-09-01 08:00:00.000'),
+(1,  'Texas Instruments',              'TI|LM|TL|TPS|Texas Instruments|德州仪器', 'https://www.ti.com',              '2026-09-01 08:00:00.000'),
+(2,  'STMicroelectronics',             'ST|STM|STM32|STMicroelectronics|意法半导体', 'https://www.st.com',              '2026-09-01 08:00:00.000'),
+(3,  'NXP Semiconductors',             'NXP|LPC|i.MX|恩智浦', 'https://www.nxp.com',             '2026-09-01 08:00:00.000'),
+(4,  'Infineon Technologies',          'Infineon|IR|XMC|英飞凌','https://www.infineon.com',        '2026-09-01 08:00:00.000'),
+(5,  'Murata Manufacturing',           'Murata|村田',  'https://www.murata.com',          '2026-09-01 08:00:00.000'),
+(6,  'Yageo',                          'YAGEO|国巨',   'https://www.yageo.com',           '2026-09-01 08:00:00.000'),
+(7,  'Vishay Intertechnology',         'Vishay|威世',  'https://www.vishay.com',          '2026-09-01 08:00:00.000'),
+(8,  'onsemi',                         'ON|onsemi|安森美',      'https://www.onsemi.com',          '2026-09-01 08:00:00.000'),
+(9,  'Microchip Technology',           'Microchip|MCP|PIC|AT|微芯','https://www.microchip.com',      '2026-09-01 08:00:00.000'),
+(10, 'Samsung Electro-Mechanics',      'Samsung|三星', 'https://www.samsungsem.com',      '2026-09-01 08:00:00.000'),
+(11, 'Molex',                          'Molex|莫仕',   'https://www.molex.com',           '2026-09-01 08:00:00.000'),
 (12, 'Abracon',                        'Abracon', 'https://www.abracon.com',         '2026-09-01 08:00:00.000'),
-(13, 'Advanced Monolithic Systems',    'AMS',     'http://www.advanced-monolithic.com', '2026-09-01 08:00:00.000'),
-(14, 'Bosch Sensortec',                'Bosch',   'https://www.bosch-sensortec.com', '2026-09-01 08:00:00.000');
+(13, 'Advanced Monolithic Systems',    'AMS|Advanced Monolithic',     'http://www.advanced-monolithic.com', '2026-09-01 08:00:00.000'),
+(14, 'Bosch Sensortec',                'Bosch|博世',   'https://www.bosch-sensortec.com', '2026-09-01 08:00:00.000'),
+(15, 'GigaDevice',                     'GD|GD32|GigaDevice|兆易创新', 'https://www.gigadevice.com', '2026-09-01 08:00:00.000'),
+(16, 'Espressif Systems',              'ESP|ESP32|Espressif|乐鑫', 'https://www.espressif.com', '2026-09-01 08:00:00.000'),
+(17, 'Analog Devices',                 'ADI|AD|Analog Devices|亚德诺', 'https://www.analog.com', '2026-09-01 08:00:00.000'),
+(18, 'Renesas Electronics',            'Renesas|瑞萨', 'https://www.renesas.com', '2026-09-01 08:00:00.000'),
+(19, 'Nordic Semiconductor',           'Nordic|nRF', 'https://www.nordicsemi.com', '2026-09-01 08:00:00.000');
 
 -- -----------------------------------------------------------------------------
 -- 参数名字典（DS-01/02；unit 为标准单位）
@@ -74,7 +79,15 @@ INSERT INTO parameter_def (parameter_id, canonical_name, display_name, unit, dat
 (14, 'Frequency',             '频率',         'Hz',  'numeric', NULL, '单位统一为 Hz'),
 (15, 'Operating Temperature', '工作温度',     '°C',  'text',    NULL, '区间用文本保存，如 -40~85 °C'),
 (16, 'Pin Count',             '引脚数',       NULL,  'numeric', NULL, '无单位数值参数'),
-(17, 'Dielectric',            '介质材料',     NULL,  'text',    2,    '如 X7R、X5R、NP0');
+(17, 'Dielectric',            '介质材料',     NULL,  'text',    2,    '如 X7R、X5R、NP0'),
+(18, 'CPU Core',              'CPU 内核',     NULL,  'text',    7,    'PDF 特性段的原始内核描述'),
+(19, 'Maximum CPU Frequency', '最大 CPU 频率', 'Hz',  'numeric', 7,    'PDF 特性段的原始频率描述'),
+(20, 'Flash Capacity',        'Flash 容量',   NULL,  'text',    7,    'PDF 特性段的原始 Flash 描述'),
+(21, 'SRAM Capacity',         'SRAM 容量',    NULL,  'text',    7,    'PDF 特性段的原始 SRAM 描述'),
+(22, 'EEPROM Capacity',       'EEPROM 容量',  NULL,  'text',    7,    'PDF 特性段的原始 EEPROM 描述'),
+(23, 'Operating Supply Range','工作电源范围', 'V',   'text',    NULL, 'PDF 特性段的原始电源范围'),
+(24, 'Operating Temperature Range','工作温度范围','°C','text',    NULL, 'PDF 特性段的原始温度范围'),
+(25, 'ADC Resolution',        'ADC 分辨率',   'bit', 'text',    7,    'PDF 特性段的原始 ADC 分辨率');
 
 -- -----------------------------------------------------------------------------
 -- 参数别名（NFR-18）
@@ -125,57 +138,68 @@ INSERT INTO component (component_id, model, category_id, manufacturer_id, packag
 (21, 'BME280',              10, 14, 'LGA-8',   '温湿度气压传感器',                   '2026-09-15 09:15:00.000', '2026-09-15 09:15:00.000');
 
 -- -----------------------------------------------------------------------------
--- 提取任务（只存处理状态；审核状态在 extraction_param 上）
+-- 数据手册（一个文件一行；任务与 RAG 索引都挂在手册上）
+-- -----------------------------------------------------------------------------
+INSERT INTO datasheet (datasheet_id, source_hash, file_name, page_count) VALUES
+(1, 'a3f1c2d4e5b60718293a4b5c6d7e8f90112233445566778899aabbccddeeff00', 'RC0603FR-0710KL.pdf', NULL),
+(2, 'b4e2d3c5f6a71829304b5c6d7e8f9012233445566778899aabbccddeeff00110', 'GRM188R71H104KA93D.pdf', NULL),
+(3, 'c5f3e4d6a7b82930415c6d7e8f901233445566778899aabbccddeeff00112200', 'encrypted.pdf', NULL),
+(4, 'd6a4f5e7b8c93041526d7e8f901233445566778899aabbccddeeff0011223300', 'STM32F103C8T6.pdf', NULL),
+(5, 'e7b5a6f8c9d04152637e8f901233445566778899aabbccddeeff001122334400', 'ABM8-16.000MHZ.pdf', NULL);
+
+-- 元器件 -> 描述它的数据手册（1 份手册可覆盖多个器件）
+UPDATE component SET datasheet_id = 1 WHERE component_id = 1;
+UPDATE component SET datasheet_id = 2 WHERE component_id = 4;
+UPDATE component SET datasheet_id = 4 WHERE component_id = 16;
+UPDATE component SET datasheet_id = 5 WHERE component_id = 19;
+
+-- -----------------------------------------------------------------------------
+-- 提取任务
 -- -----------------------------------------------------------------------------
 INSERT INTO extraction_task (
-    task_id, user_id, component_id, source_type, source_location, source_hash,
+    task_id, user_id, component_id, source_type, source_location,
     extracted_model, extracted_manufacturer, extracted_category, extracted_package,
     status, error_msg, retry_count, created_time, started_time, finished_time
 ) VALUES
 (1,  3, 1,    'pdf',   'datasheets/RC0603FR-0710KL.pdf',
- 'a3f1c2d4e5b60718293a4b5c6d7e8f90112233445566778899aabbccddeeff00',
  'RC0603FR-0710KL', 'Yageo', '电阻', '0603',
  'success', NULL, 0, '2026-10-20 09:58:00.000', '2026-10-20 09:59:00.000', '2026-10-20 10:05:00.000'),
 
 (2,  3, 4,    'pdf',   'datasheets/GRM188R71H104KA93D.pdf',
- 'b4e2d3c5f6a71829304b5c6d7e8f9012233445566778899aabbccddeeff0011',
  'GRM188R71H104KA93D', 'Murata', '电容', '0603',
  'success', NULL, 0, '2026-10-21 13:40:00.000', '2026-10-21 13:41:00.000', '2026-10-21 14:10:00.000'),
 
 (3,  3, 14,   'url',   'https://www.ti.com/lit/ds/symlink/lm358.pdf',
- NULL, 'LM358DR', 'Texas Instruments', '集成电路', 'SOIC-8',
+'LM358DR', 'Texas Instruments', '集成电路', 'SOIC-8',
  'success', NULL, 0, '2026-10-24 09:00:00.000', '2026-10-24 09:01:00.000', '2026-10-24 09:03:00.000'),
 
 (4,  3, 8,    'excel', 'imports/1N4148W.xlsx',
- NULL, '1N4148W', 'Vishay', '二极管', 'SOD-123',
+'1N4148W', 'Vishay', '二极管', 'SOD-123',
  'success', NULL, 0, '2026-10-24 10:00:00.000', '2026-10-24 10:00:30.000', '2026-10-24 10:01:00.000'),
 
 (5,  4, NULL, 'pdf',   'datasheets/encrypted.pdf',
- 'c5f3e4d6a7b82930415c6d7e8f901233445566778899aabbccddeeff001122',
  NULL, NULL, NULL, NULL,
  'failed', 'PDF 解析失败：文件已加密（AES-256），无法提取文本', 1,
  '2026-10-22 08:00:00.000', '2026-10-22 08:01:00.000', '2026-10-22 08:02:00.000'),
 
 (6,  3, 16,   'pdf',   'datasheets/STM32F103C8T6.pdf',
- 'd6a4f5e7b8c93041526d7e8f901233445566778899aabbccddeeff00112233',
  'STM32F103C8T6', 'STMicroelectronics', '集成电路', 'LQFP-48',
  'processing', NULL, 0, '2026-10-27 15:00:00.000', '2026-10-27 15:01:00.000', NULL),
 
 (7,  3, 5,    'excel', 'imports/CL10B104KB8NNNC.xlsx',
- NULL, 'CL10B104KB8NNNC', 'Samsung', '电容', '0603',
+'CL10B104KB8NNNC', 'Samsung', '电容', '0603',
  'success', NULL, 0, '2026-10-22 10:00:00.000', '2026-10-22 10:00:30.000', '2026-10-22 10:02:00.000'),
 
 (8,  3, 2,    'manual', NULL,
- NULL, 'RC0805FR-07100RL', 'Yageo', '电阻', '0805',
+'RC0805FR-07100RL', 'Yageo', '电阻', '0805',
  'success', NULL, 0, '2026-10-23 16:00:00.000', '2026-10-23 16:01:00.000', '2026-10-23 16:02:00.000'),
 
 (9,  3, 19,   'pdf',   'datasheets/ABM8-16.000MHZ.pdf',
- 'e7b5a6f8c9d04152637e8f901233445566778899aabbccddeeff0011223344',
  'ABM8-16.000MHZ-B2-T', 'Abracon', '晶振', 'SMD-4',
  'success', NULL, 0, '2026-10-26 11:00:00.000', '2026-10-26 11:01:00.000', '2026-10-26 11:02:00.000'),
 
 (10, 3, 1,    'excel', 'imports/RC0603_10k.xlsx',
- NULL, 'RC0603FR-0710KL', 'Yageo', '电阻', '0603',
+'RC0603FR-0710KL', 'Yageo', '电阻', '0603',
  'success', NULL, 0, '2026-10-27 09:00:00.000', '2026-10-27 09:00:30.000', '2026-10-27 09:01:00.000');
 
 -- -----------------------------------------------------------------------------

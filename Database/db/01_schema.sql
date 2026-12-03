@@ -68,6 +68,8 @@ CREATE TABLE component (
                     ON UPDATE CASCADE ON DELETE RESTRICT,
     manufacturer_id INTEGER NOT NULL REFERENCES manufacturer(manufacturer_id)
                     ON UPDATE CASCADE ON DELETE RESTRICT,
+    datasheet_id    INTEGER REFERENCES datasheet(datasheet_id)
+                    ON UPDATE CASCADE ON DELETE SET NULL,
     package         TEXT,
     description     TEXT,
     created_time    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),
@@ -77,9 +79,28 @@ CREATE TABLE component (
 );
 
 -- -----------------------------------------------------------------------------
--- 5. 提取任务（FR-06~11/18/19/49/50/53）
+-- 5. 数据手册（FR-06/09；一个文件一行，按内容哈希唯一）
+--    任务与 RAG 索引都挂在手册上，source_hash / 文件名不再两处各存一份。
+--    手册与元器件是 1:N：一个元器件的 component.datasheet_id 指向描述它的手册。
+--    source_location 留在 extraction_task：那是本次上传的工作副本路径。
+-- -----------------------------------------------------------------------------
+CREATE TABLE datasheet (
+    datasheet_id   INTEGER PRIMARY KEY,
+    source_hash    TEXT NOT NULL UNIQUE,
+    file_name      TEXT,
+    page_count     INTEGER,
+    created_time   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),
+    updated_time   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),
+    CONSTRAINT ck_datasheet_hash CHECK (length(source_hash) = 64),
+    CONSTRAINT ck_datasheet_pages CHECK (page_count IS NULL OR page_count > 0),
+    CONSTRAINT ck_datasheet_name CHECK (file_name IS NULL OR length(trim(file_name)) > 0)
+);
+
+-- -----------------------------------------------------------------------------
+-- 6. 提取任务（FR-06~11/18/19/49/50/53）
 --    这里只存“提取作业”的状态；审核状态不在这里，在 extraction_param 上。
---    component_id 允许为空：新器件在审核通过前可能还没有正式元器件记录。
+--    元器件在解析出型号后即建立（worker 里完成），审核只审参数值；
+--    解析失败的任务没有元器件，此时 component_id 为空。
 -- -----------------------------------------------------------------------------
 CREATE TABLE extraction_task (
     task_id                INTEGER PRIMARY KEY,
@@ -90,7 +111,7 @@ CREATE TABLE extraction_task (
     source_type            TEXT NOT NULL
                            CHECK (source_type IN ('pdf', 'url', 'excel', 'csv', 'manual')),
     source_location        TEXT,
-    source_hash            TEXT,
+    requested_parameter_ids TEXT,
     extracted_model        TEXT,
     extracted_manufacturer TEXT,
     extracted_category     TEXT,
@@ -98,6 +119,10 @@ CREATE TABLE extraction_task (
     status                 TEXT NOT NULL DEFAULT 'pending'
                            CHECK (status IN ('pending', 'processing', 'success', 'failed')),
     error_msg              TEXT,
+    progress_stage         TEXT,
+    progress_current       INTEGER NOT NULL DEFAULT 0 CHECK (progress_current >= 0),
+    progress_total         INTEGER NOT NULL DEFAULT 0 CHECK (progress_total >= 0),
+    progress_message       TEXT,
     retry_count            INTEGER NOT NULL DEFAULT 0 CHECK (retry_count >= 0),
     created_time           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),
     started_time           TEXT,
@@ -109,7 +134,7 @@ CREATE TABLE extraction_task (
 );
 
 -- -----------------------------------------------------------------------------
--- 6. 参数名字典（DS-01/02/06，NFR-18）
+-- 7. 参数名字典（DS-01/02/06，NFR-18）
 --    unit 为该参数的标准单位；无单位的数值参数（如引脚数）unit 为 NULL
 -- -----------------------------------------------------------------------------
 CREATE TABLE parameter_def (
@@ -127,7 +152,7 @@ CREATE TABLE parameter_def (
 );
 
 -- -----------------------------------------------------------------------------
--- 7. 参数别名（NFR-18：Voltage / V / 工作电压 → 同一个参数）
+-- 8. 参数别名（NFR-18：Voltage / V / 工作电压 → 同一个参数）
 -- -----------------------------------------------------------------------------
 CREATE TABLE parameter_alias (
     alias_id     INTEGER PRIMARY KEY,
@@ -138,7 +163,7 @@ CREATE TABLE parameter_alias (
 );
 
 -- -----------------------------------------------------------------------------
--- 8. 提取结果（审核对象；FR-16/17/20/21/25）
+-- 9. 提取结果（审核对象；FR-16/17/20/21/25）
 --    一条记录 = 一个参数值，审核状态也在这里。
 --    parameter_id 为空表示未映射到字典，审核员需先映射才能通过。
 -- -----------------------------------------------------------------------------
@@ -173,7 +198,7 @@ CREATE TABLE extraction_param (
 );
 
 -- -----------------------------------------------------------------------------
--- 9. 正式参数（当前有效值；来自提取的必须审核通过；FR-21/29/30/33）
+-- 10. 正式参数（当前有效值；来自提取的必须审核通过；FR-21/29/30/33）
 --    主键 (component_id, parameter_id)：一个器件同一参数只保留当前有效值。
 --    source_extraction_param_id 直接指向被批准的那条提取结果，来源信息全部从
 --    extraction_param 回查，避免重复字段不一致。
@@ -199,7 +224,7 @@ CREATE TABLE component_parameter (
 );
 
 -- -----------------------------------------------------------------------------
--- 10. 审核日志（FR-22/23/25；BR-02）
+-- 11. 审核日志（FR-22/23/25；BR-02）
 --     一条记录对应一条被审核的提取结果，而不是整个任务。
 --     detail_json 保存审核员修改前后的值，便于追溯。
 -- -----------------------------------------------------------------------------
@@ -219,7 +244,7 @@ CREATE TABLE audit_log (
 );
 
 -- -----------------------------------------------------------------------------
--- 11. 操作日志（FR-51/52：登录、上传、提取、审核、删除、导出）
+-- 12. 操作日志（FR-51/52：登录、上传、提取、审核、删除、导出）
 -- -----------------------------------------------------------------------------
 CREATE TABLE operation_log (
     log_id       INTEGER PRIMARY KEY,
@@ -270,6 +295,31 @@ CREATE INDEX idx_oplog_target    ON operation_log (target_type, target_id);
 -- =============================================================================
 
 -- 器件列表（关键词 / 类别 / 厂商 / 封装 查询的基础视图）
+-- -----------------------------------------------------------------------------
+-- 13. RAG 索引缓存
+--     只保存索引文件地址和元数据；块内容/向量在 RAG_INDEX_DIR 下的 .npz 文件。
+-- -----------------------------------------------------------------------------
+CREATE TABLE rag_index (
+    rag_index_id   INTEGER PRIMARY KEY,
+    datasheet_id   INTEGER NOT NULL REFERENCES datasheet(datasheet_id)
+                   ON UPDATE CASCADE ON DELETE CASCADE,
+    index_key      TEXT NOT NULL UNIQUE,
+    index_path     TEXT NOT NULL,
+    embedding_model TEXT NOT NULL,
+    max_pages      INTEGER NOT NULL,
+    parent_count   INTEGER NOT NULL DEFAULT 0,
+    status         TEXT NOT NULL DEFAULT 'ready'
+                   CHECK (status IN ('ready', 'failed')),
+    error_msg      TEXT,
+    created_time   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),
+    updated_time   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f', 'now')),
+    last_used_time TEXT
+);
+
+CREATE INDEX idx_component_datasheet ON component (datasheet_id);
+CREATE INDEX idx_rag_datasheet  ON rag_index (datasheet_id);
+CREATE INDEX idx_rag_index_status ON rag_index (status);
+
 CREATE VIEW v_component_list AS
 SELECT c.component_id,
        c.model,
