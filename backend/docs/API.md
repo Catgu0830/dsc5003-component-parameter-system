@@ -28,8 +28,6 @@ Base URL：`http://127.0.0.1:5000`。本文件和 `openapi.json` 对应实际实
 
 批量人工录入将 `component` 改为 `components:[...]`。类别为 `resistor/capacitor/diode/transistor/ic/inductor/other`，也接受对应中文类别。参数可采用数组，或 `{"voltage":{"value":3.3,"unit":"V"}}` 字典形式。缺失值不会转成0。
 
-URL示例：`{"source_type":"url","url":"https://public-site.example/datasheet"}`。
-
 `POST /api/tasks/upload`：`multipart/form-data`，字段 `file`。返回202及task_id。CSV/XLSX每行一个器件，必填列 `model,manufacturer,category`，其他列为参数名，值可写 `3.3V`；亦支持 `voltage`列数值＋`voltage_unit`列单位。UTF-8 CSV；中文必填列支持型号、厂商、类别。示例见examples目录。整个导入严格校验，不静默跳过坏行。
 
 | 方法 | 路径 | 说明 |

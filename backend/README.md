@@ -1,10 +1,10 @@
-# 电子元器件参数自动提取查询系统：后端（11 表版）
+# 电子元器件参数自动提取查询系统：后端（13 表版）
 
-后端已按 `Database/db/01_schema.sql` 的 11 张表改造，审核粒度是**参数级**，不是任务级。
+后端已按 `Database/db/01_schema.sql` 的 13 张表改造，审核粒度是**参数级**，不是任务级。
 
-## 11 张表
+## 13 张表
 
-`category`、`manufacturer`、`users`、`component`、`extraction_task`、`parameter_def`、`parameter_alias`、`extraction_param`、`component_parameter`、`audit_log`、`operation_log`
+`category`、`manufacturer`、`users`、`component`、`datasheet`、`extraction_task`、`parameter_def`、`parameter_alias`、`extraction_param`、`component_parameter`、`audit_log`、`operation_log`、`rag_index`
 
 核心规则：
 
@@ -19,7 +19,6 @@
 ## 参数提取
 
 - PDF：默认 `PDF_EXTRACTION_MODE=verbatim`，按页提取原文候选并写入 `extraction_param`；`legacy` 使用规则/LLM 文本提取。
-- URL：抓取网页后使用规则提取，或配置 `EXTRACTION_MODE=llm|hybrid` 使用 LLM。
 - CSV/XLSX：按表头解析，每行生成一个独立任务。
 - 审核：所有结果都进入参数级审核，不会直接写入正式参数。
 
@@ -33,7 +32,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe run.py
 ```
 
-- 默认数据库：`instance/components.sqlite3`，首次启动自动建 11 表并写入类别/参数词典。
+- 默认数据库：`instance/components.sqlite3`，首次启动自动建 13 表并写入类别/参数词典。
 - 使用现有演示库：
 
 ```powershell
@@ -78,20 +77,20 @@ $env:DATABASE = "D:\...\Database\db\demo.db"
 
 ## 边界
 
-- 一个 `extraction_task` 对应一个元器件；CSV/XLSX 的每一行会自动生成一个独立任务，PDF/URL 一个任务一个元器件。
+- 一个 `extraction_task` 对应一个元器件；CSV/XLSX 的每一行会自动生成一个独立任务，PDF 一个任务一个元器件。
 - 任务所有者或管理员可删除未被审核过的任务；有审核记录的任务保留审计链，不允许删除。
 - 提取警告会通过任务 API 的 `warnings` 字段返回，审核页会显示。
 - 没有 OCR；扫描 PDF 需先 OCR。
 - PDF 原文候选需要人工映射；自动识别厂商/型号只覆盖部分厂商。
 - 低优先级已补：保存筛选（前端 localStorage）、版本对比、相似器件推荐、单器件详情 CSV/XLSX/JSON 导出。
-- 旧版 10 表数据库不能直接复用；如存在旧库，请备份后删除，首次启动会建 11 表。
+- 旧版 10 表数据库不能直接复用；如存在旧库，请备份后删除，首次启动会建 13 表。
 
 ## 目录
 
-- `backend/`：Flask 应用、11 表 schema、提取/审核/查询/导出
+- `backend/`：Flask 应用、13 表 schema、提取/审核/查询/导出
 - `run.py`：Waitress + 后台队列线程
 - `requirements.txt`：依赖
 - `examples/`：示例 PDF/CSV/XLSX
-- `scripts/`：旧版交付脚本，使用前请按 11 表检查
+- `scripts/`：旧版交付脚本，使用前请按 13 表检查
 - `docs/`：旧版接口/架构文档，可能仍描述 10 表；以本 README 和 `backend/schema.sql` 为准
-- `tests/`：11 表核心流程测试（`pytest -q tests`）
+- `tests/`：13 表核心流程测试（`pytest -q tests`）

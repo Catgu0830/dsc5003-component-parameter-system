@@ -5,7 +5,7 @@ flowchart LR
     UI[组员B Web前端] --> API[Flask REST API / Waitress]
     API --> DB[(SQLite WAL)]
     Worker[后台队列线程 / 独立CLI worker] --> DB
-    Worker --> Parser[PDF / CSV / XLSX / 网页解析]
+    Worker --> Parser[PDF / CSV / XLSX 解析]
     Parser --> Extract[规则提取 / 可配置LLM]
     Extract --> Normalize[别名和SI单位归一化]
     Normalize --> Draft[任务草稿 result_json]
@@ -20,7 +20,7 @@ flowchart LR
 - `auth.py`：密码哈希、随机不透明Bearer Token、撤销与角色检查。
 - `db.py/schema.sql`：参数化SQL、外键、索引、操作日志。
 - `tasks.py/worker.py`：持久队列、原子领取、租约、重试与状态转换。
-- `sources.py/extraction.py`：文件/网页边界校验、独立提取接口、大模型兼容连接器。
+- `sources.py/extraction.py`：文件边界校验、独立提取接口、大模型兼容连接器。
 - `normalization.py`：标准名、数值单位和质量警告；用十进制换算防止查询边界误差。
 - `audit.py`：事务性审核发布、原始/修正快照和乐观版本控制。
 - `components.py/exports.py/admin.py`：正式数据访问、对比导出及管理。

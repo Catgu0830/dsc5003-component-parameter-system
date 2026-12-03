@@ -1,7 +1,7 @@
 后端交付-已修改
 ================
 目录：
-  backend/    Flask + SQLite（11 表、参数级审核）
+  backend/    Flask + SQLite（13 表、参数级审核）
 启动：
   cd backend
   python -m venv .venv
@@ -15,4 +15,4 @@
   .\.venv\Scripts\python.exe run.py
 
 首次启动会创建 backend/instance/components.sqlite3 和上传目录。
-PDF/URL 使用现有规则/LLM/PDF 原文提取，不包含 RAG。
+PDF 使用现有规则/LLM/PDF 原文提取，不包含 RAG。

@@ -20,8 +20,8 @@
 
 与 `01_schema.sql` 一致的 ER 图（Crow's Foot）已经生成：
 
-- `../数据库小组项目_v2.drawio`：可编辑源文件（diagrams.net 打开）
-- `../数据库小组项目_v2.png`：导出图，可直接插入报告
+- `er_diagram/er_v3.drawio`：当前 V3 可编辑源文件（diagrams.net 打开）
+- `er_diagram/er_v3.png`：当前 V3 导出图，可直接插入报告
 - `er_diagram/README.md`：旧图 → 新图对照、报告放置建议、重新生成方式
 
 ## 2. 快速开始
@@ -59,14 +59,15 @@ python verify_core.py
 密码字段存的是 Werkzeug 格式哈希（`pbkdf2:sha256:600000$salt$hash`），
 后端可直接用 `werkzeug.security.check_password_hash()` 校验。
 
-## 3. 表结构总览（11 张表）
+## 3. 表结构总览（13 张表）
 
 | 表 | 作用 | 关键约束 |
 |---|---|---|
 | `users` | 用户与角色 | `username` 唯一；`role` CHECK；`is_active` |
 | `category` | 器件类别字典 | `name` 唯一 |
 | `manufacturer` | 厂商 | `name` 唯一；`short_name` |
-| `component` | 元器件 | `UNIQUE(manufacturer_id, model)`；`package` |
+| `component` | 元器件 | `UNIQUE(manufacturer_id, model)`；`datasheet_id`；`package` |
+| `datasheet` | 数据手册 | `source_hash` 唯一；`page_count` CHECK |
 | `parameter_def` | 参数名字典（标准名/单位/类型） | `canonical_name` 唯一 |
 | `parameter_alias` | 参数别名（Voltage/V/工作电压） | `alias` 全局唯一 |
 | `extraction_task` | 提取任务（只存作业状态） | 状态机 CHECK；`retry_count` |
@@ -74,6 +75,7 @@ python verify_core.py
 | `component_parameter` | 正式参数（当前有效值；提取来源须审核通过） | PK `(component_id, parameter_id)`；`source_extraction_param_id` 指回提取结果 |
 | `audit_log` | 审核日志（只追加） | 指向 `extraction_param`；只能 auditor 写入 |
 | `operation_log` | 通用操作日志 | 登录/上传/审核/删除/导出 |
+| `rag_index` | RAG 索引地址缓存 | `index_key` 唯一；`datasheet_id` |
 
 > `saved_filter`（FR-39，低优先级）已按讨论删除，先保证核心功能。
 
@@ -204,7 +206,7 @@ def delete_component(cid): ...
 3. **审核只插 `audit_log`**，字段是 `extraction_param_id`，不是 `task_id`；不要手工改状态。
 4. 审核员改参数值：只更新 `extraction_param` 且 `review_status='pending'`；审核后触发器会锁住。
 5. 查询“对外可见”的参数一律走 `component_parameter` / `v_approved_parameter`；待审核数据只在审核页查 `extraction_param`。
-6. `source_type` 用固定枚举：`pdf` / `url` / `excel` / `csv` / `manual`；任务状态：`pending/processing/success/failed`。
+6. `source_type` 用固定枚举：`pdf` / `excel` / `csv` / `manual`（`url` 仅保留给历史数据）；任务状态：`pending/processing/success/failed`。
 7. 时间统一按 UTC 写入，前端展示时再 `+8`；SQLite 的 `datetime('now')` 本身就是 UTC。
 8. 演示前备份 `demo.db`（NFR-10），或保留 `02_seed.sql` 随时重建。
 

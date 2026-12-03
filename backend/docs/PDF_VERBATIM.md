@@ -2,7 +2,7 @@
 
 ## 运行
 
-安装 requirements.txt（或 requirements-lock.txt）并重新启动后端。默认 PDF_EXTRACTION_MODE=verbatim。EXTRACTION_MODE 继续用于网页及 legacy PDF。没有调用外部模型、没有上传资料到第三方，也没有使用原型目录中的机器专属依赖路径。
+安装 requirements.txt（或 requirements-lock.txt）并重新启动后端。默认 PDF_EXTRACTION_MODE=verbatim。EXTRACTION_MODE 继续用于 legacy PDF。没有调用外部模型、没有上传资料到第三方，也没有使用原型目录中的机器专属依赖路径。
 
 ## 数据含义
 
