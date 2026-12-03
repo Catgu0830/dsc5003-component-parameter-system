@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="build_er_v3.py" version="24.0.0">
+  <diagram id="er-v7-en" name="ER v3">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Component Parameter Extraction System · Database ER Diagram (Crow's Foot)" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="40" y="4" width="900" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log" value="operation_log" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="300" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="1" y="30" width="298" height="167" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;log_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;user_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;action&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;target_type&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;target_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;detail&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ip_address&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operation_log_r7" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_operation_log">
+          <mxGeometry x="0" y="170" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users" value="users" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="300" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="1" y="30" width="298" height="147" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;user_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r1" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;username&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;password_hash&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;role&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;is_active&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;last_login_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_users">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log" value="audit_log" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="300" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="1" y="30" width="298" height="147" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;audit_log_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;extraction_param_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r2" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;auditor_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;action&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;comment&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;detail_json&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit_log_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;audit_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_audit_log">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet" value="datasheet" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="460" y="40" width="300" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="1" y="30" width="298" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;datasheet_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_r1" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;source_hash&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;file_name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;page_count&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_datasheet_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;updated_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_datasheet">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task" value="extraction_task" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="460" y="260" width="300" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="1" y="30" width="298" height="187" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;task_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;user_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r2" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;component_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;source_type&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;source_location&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;status&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;retry_count&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r7" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="170" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_task_r8" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;finished_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_task">
+          <mxGeometry x="0" y="190" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param" value="extraction_param" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="460" y="560" width="300" height="278" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="1" y="30" width="298" height="247" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;extraction_param_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;task_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r2" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;parameter_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;raw_name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;raw_value&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;value_num&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;REAL&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;unit&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r7" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;confidence&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;REAL&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="170" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r8" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;review_status&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="190" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r9" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;reviewed_by&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="210" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r10" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;review_comment&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="230" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_extraction_param_r11" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;source_page&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_extraction_param">
+          <mxGeometry x="0" y="250" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index" value="rag_index" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="880" y="40" width="300" height="278" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="1" y="30" width="298" height="247" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;rag_index_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;datasheet_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;index_key&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;index_path&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;embedding_model&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;max_pages&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;parent_count&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r7" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;status&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="170" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r8" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;error_msg&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="190" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r9" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="210" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r10" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;updated_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="230" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rag_index_r11" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;last_used_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_rag_index">
+          <mxGeometry x="0" y="250" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component" value="component" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="880" y="380" width="300" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="1" y="30" width="298" height="187" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;component_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;category_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r2" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;manufacturer_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r3" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;datasheet_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;model&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r5" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;package&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;description&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r7" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="170" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_r8" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;updated_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component">
+          <mxGeometry x="0" y="190" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter" value="component_parameter" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="880" y="640" width="300" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="1" y="30" width="298" height="167" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK/FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;component_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r1" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK/FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;parameter_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;value_num&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;REAL&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;unit&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;value_text&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r5" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;source_extraction_param_id&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r6" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;created_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="150" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_component_parameter_r7" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;updated_time&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_component_parameter">
+          <mxGeometry x="0" y="170" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def" value="parameter_def" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="880" y="880" width="300" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="1" y="30" width="298" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="30" width="300" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;parameter_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="30" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_r1" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;canonical_name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="50" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;display_name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="70" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;unit&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="90" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_r4" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;data_type&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="110" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_def_r5" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;category_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_def">
+          <mxGeometry x="0" y="130" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer" value="manufacturer" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="320" width="250" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_manufacturer">
+          <mxGeometry x="1" y="30" width="248" height="87" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_manufacturer">
+          <mxGeometry x="0" y="30" width="250" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;manufacturer_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_manufacturer">
+          <mxGeometry x="0" y="30" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer_r1" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_manufacturer">
+          <mxGeometry x="0" y="50" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;short_name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_manufacturer">
+          <mxGeometry x="0" y="70" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_manufacturer_r3" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;website&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_manufacturer">
+          <mxGeometry x="0" y="90" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_category" value="category" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="620" width="250" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="t_category_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_category">
+          <mxGeometry x="1" y="30" width="248" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="t_category_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_category">
+          <mxGeometry x="0" y="30" width="250" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_category_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;category_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_category">
+          <mxGeometry x="0" y="30" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_category_r1" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;name&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_category">
+          <mxGeometry x="0" y="50" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_category_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;description&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#d79b00&quot;&gt;?&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_category">
+          <mxGeometry x="0" y="70" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_alias" value="parameter_alias" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=13;fontFamily=Microsoft YaHei;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="880" width="250" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_alias_body" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="t_parameter_alias">
+          <mxGeometry x="1" y="30" width="248" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_alias_sep" style="line;strokeWidth=1;strokeColor=#82b366;html=1;" vertex="1" parent="t_parameter_alias">
+          <mxGeometry x="0" y="30" width="250" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_alias_r0" value="&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;alias_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_alias">
+          <mxGeometry x="0" y="30" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_alias_r1" value="&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;parameter_id&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_alias">
+          <mxGeometry x="0" y="50" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parameter_alias_r2" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;alias&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TEXT&amp;nbsp;&lt;font color=&quot;#2d7600&quot;&gt;U&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;fontFamily=Consolas;strokeColor=none;fillColor=none;" vertex="1" parent="t_parameter_alias">
+          <mxGeometry x="0" y="70" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_oplog" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.5000;exitY=0.0000;entryX=0.5000;entryY=1.0000;" edge="1" parent="1" source="t_users" target="t_operation_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_task" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.5000;entryX=0.0000;entryY=0.5917;" edge="1" parent="1" source="t_users" target="t_extraction_task">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_audit" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;" edge="1" parent="1" source="t_users" target="t_audit_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_ep" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.8000;exitY=1.0000;entryX=0.0000;entryY=0.5036;" edge="1" parent="1" source="t_users" target="t_extraction_param">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="530" />
+              <mxPoint x="410" y="530" />
+              <mxPoint x="410" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_datasheet_component" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.7595;entryX=0.0000;entryY=0.1835;" edge="1" parent="1" source="t_datasheet" target="t_component">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="160" />
+              <mxPoint x="800" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_datasheet_rag" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.5063;entryX=0.0000;entryY=0.2878;" edge="1" parent="1" source="t_datasheet" target="t_rag_index">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_task_ep" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;" edge="1" parent="1" source="t_extraction_task" target="t_extraction_param">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ep_audit" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.0000;exitY=0.7194;entryX=1.0000;entryY=0.6742;" edge="1" parent="1" source="t_extraction_param" target="t_audit_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cp_ep" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.0000;exitY=0.5000;entryX=1.0000;entryY=0.6439;" edge="1" parent="1" source="t_component_parameter" target="t_extraction_param">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cp_component" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.5000;exitY=0.0000;entryX=0.5000;entryY=1.0000;" edge="1" parent="1" source="t_component_parameter" target="t_component">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cp_def" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;" edge="1" parent="1" source="t_component_parameter" target="t_parameter_def">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ep_def" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.8633;entryX=0.0000;entryY=0.5063;" edge="1" parent="1" source="t_extraction_param" target="t_parameter_def">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="800" />
+              <mxPoint x="820" y="960" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_def_category" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.1899;entryX=0.0000;entryY=0.5918;" edge="1" parent="1" source="t_parameter_def" target="t_category">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="910" />
+              <mxPoint x="1225" y="678" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_def_alias" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.5063;entryX=0.0000;entryY=0.8163;" edge="1" parent="1" source="t_parameter_def" target="t_parameter_alias">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_component_category" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.4128;entryX=0.5000;entryY=0.0000;" edge="1" parent="1" source="t_component" target="t_category">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="470" />
+              <mxPoint x="1255" y="590" />
+              <mxPoint x="1425" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_component_mfr" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.1835;entryX=0.0000;entryY=0.8475;" edge="1" parent="1" source="t_component" target="t_manufacturer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_task_component" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7f7f7f;strokeWidth=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=9;fontFamily=Consolas;labelBackgroundColor=#ffffff;exitX=0.8000;exitY=1.0000;entryX=0.0000;entryY=0.6422;" edge="1" parent="1" source="t_extraction_task" target="t_component">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b85450&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/font&gt; primary key　&lt;font color=&quot;#6c8ebf&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/font&gt; foreign key&lt;br&gt;&lt;b&gt;PK/FK&lt;/b&gt; composite primary key + FK&lt;br&gt;&lt;font color=&quot;#2d7600&quot;&gt;&lt;b&gt;U&lt;/b&gt;&lt;/font&gt; unique　&lt;font color=&quot;#d79b00&quot;&gt;&lt;b&gt;?&lt;/b&gt;&lt;/font&gt; nullable&lt;br&gt;single line = 1　crow's foot = N&lt;br&gt;1 : N　cardinality" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=10;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="40" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Note: User ISA subclasses (Admin / Auditor / Regular_user) are merged into users.role; Parameters are split into extraction_param (pending) and component_parameter (published); review happens per extraction_param, task progress is aggregated by a view.&lt;br&gt;A datasheet is registered once per content hash and may cover several components; components are created right after parsing, and tasks reference the component only. Index blocks and vectors live in .npz files; the database stores the address and metadata." style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#666666;fontFamily=Microsoft YaHei;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1070" width="1400" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
