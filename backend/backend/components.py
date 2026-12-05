@@ -55,6 +55,10 @@ def serialize_component(row):
                 "updated_time": item["updated_time"],
             }
         )
+        params[-1]['sources'] = [dict(s) for s in get_db().execute(
+            "SELECT task_id,source_page AS page,source_snippet AS snippet,raw_name,raw_value "
+            "FROM extraction_param WHERE task_id=? AND parameter_id=? AND review_status='approved' ORDER BY extraction_param_id",
+            (item['source_task_id'],item['parameter_id']))]
     return {
         "component_id": row["component_id"],
         "model": row["model"],
@@ -71,15 +75,32 @@ def serialize_component(row):
     }
 
 
-def _category_row(db, value):
+def _category_row(db, value, create=False):
     if value in (None, ""):
         raise APIError("Category is required")
     if isinstance(value, bool):
         raise APIError("Invalid category")
     if isinstance(value, int) or (isinstance(value, str) and value.isdigit()):
         row = db.execute("SELECT * FROM category WHERE category_id=?", (int(value),)).fetchone()
-    else:
-        row = db.execute("SELECT * FROM category WHERE name=? COLLATE NOCASE", (str(value).strip(),)).fetchone()
+        if row is None:
+            raise APIError("Category not found")
+        return row
+    name = str(value).strip()
+    row = load_catalog(db).category(name)
+    if row is None and create:
+        category_id = db.execute(
+            "INSERT INTO category(name,description) VALUES(?,?)",
+            (name, name),
+        ).lastrowid
+        log(
+            db,
+            g.user["user_id"],
+            "create_category",
+            None,
+            None,
+            {"category_id": category_id, "name": name},
+        )
+        row = db.execute("SELECT * FROM category WHERE category_id=?", (category_id,)).fetchone()
     if row is None:
         raise APIError("Category not found")
     return row
@@ -96,6 +117,9 @@ def _manufacturer_row(db, value, create=False):
             raise APIError("Manufacturer not found")
         return row
     name = str(value).strip()
+    matched = load_catalog(db).manufacturer(name)
+    if matched:
+        name = matched["name"]
     row = db.execute("SELECT * FROM manufacturer WHERE name=? COLLATE NOCASE", (name,)).fetchone()
     if row is None:
         if not create:
@@ -123,14 +147,14 @@ def filters(query=None):
             raise APIError("keyword too long")
         pattern = "%" + keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
         where.append(
-            "(c.model LIKE ? ESCAPE '\\' OR m.name LIKE ? ESCAPE '\\' OR cat.name LIKE ? ESCAPE '\\' "
+            "(c.model LIKE ? ESCAPE '\\' OR m.name LIKE ? ESCAPE '\\' OR m.short_name LIKE ? ESCAPE '\\' OR cat.name LIKE ? ESCAPE '\\' "
             "OR c.package LIKE ? ESCAPE '\\' OR c.description LIKE ? ESCAPE '\\' "
             "OR EXISTS(SELECT 1 FROM component_parameter cp JOIN parameter_def pd "
             "ON pd.parameter_id=cp.parameter_id WHERE cp.component_id=c.component_id "
             "AND (pd.display_name LIKE ? ESCAPE '\\' OR pd.canonical_name LIKE ? ESCAPE '\\' "
             "OR cp.value_text LIKE ? ESCAPE '\\')))"
         )
-        args.extend([pattern] * 8)
+        args.extend([pattern] * 9)
     if query.get("category_id"):
         where.append("c.category_id=?")
         args.append(integer(query["category_id"], "category_id"))
@@ -254,7 +278,7 @@ def create():
     data = body()
     db = get_db()
     model = text(data.get("model"), "model", 100)
-    category = _category_row(db, data.get("category", data.get("category_id")))
+    category = _category_row(db, data.get("category", data.get("category_id")), create=True)
     manufacturer = _manufacturer_row(db, data.get("manufacturer", data.get("manufacturer_id")), create=True)
     package = text(data.get("package"), "package", 100, required=False)
     description = text(data.get("description"), "description", 1000, required=False)
@@ -284,14 +308,73 @@ def detail(component_id):
     return ok(item)
 
 
+def save_published_parameters(db, component_id, parameters):
+    """Auditor-only direct edit of published component_parameter values.
+
+    The original extraction_param and audit_log rows remain immutable; each
+    adjustment is recorded in operation_log.
+    """
+    if not isinstance(parameters, list):
+        raise APIError("parameters must be a list")
+    catalog = load_catalog(db)
+    seen = set()
+    for item in parameters:
+        if not isinstance(item, dict):
+            raise APIError("Each parameter must be an object")
+        parameter_id = integer(item.get("parameter_id"), "parameter_id")
+        if parameter_id in seen:
+            raise APIError("Duplicate parameter in component parameters")
+        seen.add(parameter_id)
+        definition = next(
+            (p for p in catalog.parameters if p["parameter_id"] == parameter_id),
+            None,
+        )
+        if definition is None:
+            raise APIError(f"Unknown parameter id: {parameter_id}")
+        value = item.get("value", item.get("value_num", item.get("value_text")))
+        if value is None or str(value).strip() == "":
+            continue
+        unit = item.get("unit")
+        unit = text(unit, "unit", 30, required=False)
+        if definition["data_type"] == "numeric":
+            if not unit and definition["unit"]:
+                unit = definition["unit"]
+            value_num, unit = numeric(
+                value,
+                unit,
+                definition["unit"],
+                definition["canonical_name"],
+                True,
+            )
+            value_text = None
+        else:
+            value_num = None
+            value_text = text(value, "value", 4000)
+            unit = unit or definition["unit"]
+        db.execute(
+            "INSERT INTO component_parameter"
+            "(component_id,parameter_id,value_num,unit,value_text,source_extraction_param_id) "
+            "VALUES(?,?,?,?,?,NULL) "
+            "ON CONFLICT(component_id,parameter_id) DO UPDATE SET "
+            "value_num=excluded.value_num,unit=excluded.unit,value_text=excluded.value_text",
+            (component_id, parameter_id, value_num, unit, value_text),
+        )
+
+
 @bp.put("/<int:component_id>")
 @login_required("admin")
 def update(component_id):
     data = body()
     db = get_db()
     row = component_access(component_id)
+    if "parameters" in data:
+        raise APIError(
+            "Published parameters are edited by auditors through "
+            "/api/audit/components/{id}/parameters",
+            403,
+        )
     model = text(data.get("model", row["model"]), "model", 100)
-    category = _category_row(db, data.get("category", data.get("category_id", row["category_id"])))
+    category = _category_row(db, data.get("category", data.get("category_id", row["category_id"])), create=True)
     manufacturer = _manufacturer_row(
         db, data.get("manufacturer", data.get("manufacturer_id", row["manufacturer_id"])), create=True
     )
@@ -494,31 +577,8 @@ def comparison():
     if len(set(ids)) != len(ids):
         raise APIError("Comparison ids must be unique")
     items = [serialize_component(component_access(component_id)) for component_id in ids]
-    names = {}
-    for component in items:
-        for parameter in component["parameters"]:
-            names[parameter["parameter_id"]] = parameter
-    rows = []
-    for parameter_id, sample in sorted(names.items()):
-        values = []
-        maps = []
-        for component in items:
-            mapping = {p["parameter_id"]: p for p in component["parameters"]}
-            maps.append(mapping)
-            values.append(mapping.get(parameter_id))
-        comparable = [(p["value"], p["unit"]) if p else None for p in values]
-        rows.append(
-            {
-                "parameter_id": parameter_id,
-                "name": sample["name"],
-                "canonical_name": sample["canonical_name"],
-                "unit": sample["unit"],
-                "values": values,
-                "missing_component_ids": [ids[i] for i, p in enumerate(values) if p is None],
-                "different": any(v != comparable[0] for v in comparable[1:]),
-            }
-        )
-    return {"components": items, "rows": rows}
+    from .key_comparison import build_comparison
+    return build_comparison(items)
 
 
 @bp.get("/compare")

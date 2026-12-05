@@ -17,20 +17,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function formatDate(value) {
         if (!value) return "-";
-        const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("en-US");
+        const date = parseServerDate(value);
+        return Number.isNaN(date.getTime()) ? String(value) : formatHongKongTime(value);
     }
 
     async function loadCurrentUser() {
-        const cached = localStorage.getItem("currentUser");
-        if (cached) {
-            try { currentUser = JSON.parse(cached); } catch { currentUser = null; }
-        }
-        if (!currentUser || !currentUser.role) {
-            const response = await apiRequest("/api/auth/me");
-            currentUser = response.data;
-            localStorage.setItem("currentUser", JSON.stringify(currentUser));
-        }
+        const response = await apiRequest("/api/auth/me");
+        currentUser = response.data;
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
         return currentUser;
     }
 
@@ -149,7 +143,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
         await loadCurrentUser();
         if (currentUser.role !== "admin") {
-            document.querySelectorAll("form, button").forEach(element => element.disabled = true);
+            document.querySelectorAll("form input, form select, form button").forEach(element => element.disabled = true);
             show("userMessage", "Only administrators can manage users.", "error");
             return;
         }

@@ -46,7 +46,7 @@
                     <h1>Audit Management</h1>
 
                     <p class="user-info">
-                        Review extracted parameters one by one. Approval publishes that parameter through the database trigger.
+                        Review one uploaded file at a time. Approve the file to publish its included specifications, or reject the file.
                     </p>
                 </div>
 
@@ -60,7 +60,7 @@
 
                 <div class="results-header">
 
-                    <h2>Pending Extraction Parameters</h2>
+                    <h2>Pending Files</h2>
 
                     <span id="reviewCount" class="user-info">
                         Loading...
@@ -77,11 +77,11 @@
                         <thead>
                             <tr>
                                 <th>Task</th>
-                                <th>Parameter</th>
-                                <th>Raw Value</th>
+                                <th>File</th>
+                                <th>Model</th>
                                 <th>Source</th>
-                                <th>Confidence</th>
-                                <th>Page</th>
+                                <th>Specifications</th>
+                                <th>Uploaded</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -116,7 +116,7 @@
 
                 <div class="results-header">
 
-                    <h2>Review Task <span id="reviewTaskId"></span></h2>
+                    <h2>Review File <span id="reviewTaskId"></span></h2>
 
                     <button id="closeReview" class="secondary-button">
                         Close
@@ -133,7 +133,7 @@
                 <h3>Component Identity</h3>
 
                 <p class="panel-description">
-                    These fields become the component record when the first parameter is approved.
+                    These fields become the component record when this file is approved.
                     The category must already exist in the category dictionary.
                 </p>
 
@@ -151,12 +151,8 @@
 
                     <div class="filter-field">
                         <label for="identityCategory">Category *</label>
-                        <select id="identityCategory"></select>
-                    </div>
-
-                    <div class="filter-field">
-                        <label for="identityPackage">Package</label>
-                        <input id="identityPackage">
+                        <input id="identityCategory" list="identityCategoryList" placeholder="Select or type a category">
+                        <datalist id="identityCategoryList"></datalist>
                     </div>
 
                 </div>
@@ -170,37 +166,61 @@
                 <h3>Extracted Parameters</h3>
 
                 <p class="panel-description">
-                    Map unknown names to a parameter definition. Approve or reject each row independently.
-                    A numeric parameter needs a value and a unit before approval.
+                    Check the extracted text against the PDF. Editing or excluding individual rows is optional. Unclassified values are retained as original specifications when the file is approved; ranges are not converted to single numbers.
                 </p>
 
-                <div class="table-wrapper">
+                <div class="filter-grid"><label>Find specification<input id="specSearch" placeholder="Parameter or value"></label><label>Source page<select id="specPage"><option value="">All pages</option></select></label></div><p id="specSummary"></p><div class="table-wrapper">
 
                     <table>
 
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Raw Name</th>
-                                <th>Raw Value</th>
-                                <th>Mapped Parameter</th>
-                                <th>Numeric Value</th>
-                                <th>Unit</th>
-                                <th>Confidence</th>
-                                <th>Page</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <th>Include</th><th>Original Parameter</th><th>Original Value / Range</th><th>Classification (optional)</th><th>Unit</th><th>Source</th><th>Decision</th>
                             </tr>
                         </thead>
 
                         <tbody id="paramBody">
                             <tr>
-                                <td colspan="10">Open a task to review its parameters.</td>
+                                <td colspan="7">Open a task to review its parameters.</td>
                             </tr>
                         </tbody>
 
                     </table>
 
+                </div>
+
+                <div class="pagination"><button id="specPrev" class="secondary-button">Previous specifications</button><span id="specPageInfo"></span><button id="specNext" class="secondary-button">Next specifications</button></div>
+                <div id="sourcePreview" hidden><h3>Source page preview</h3><img id="sourceImage" alt="Original PDF page" style="max-width:100%;border:1px solid #ddd"></div>
+                <div class="file-decision">
+                    <button id="downloadSource" class="secondary-button">Download PDF</button>
+                </div>
+            </section>
+
+            <section id="publishedEditPanel" class="content-card" hidden>
+
+                <div class="results-header">
+
+                    <div>
+                        <h2>Edit Published Parameters</h2>
+                        <p id="publishedEditTitle" class="user-info"></p>
+                    </div>
+
+                    <button id="closePublishedEdit" class="secondary-button">
+                        Close
+                    </button>
+
+                </div>
+
+                <p class="panel-description">
+                    Auditors can adjust the current published values repeatedly. Original extraction and audit history remain unchanged.
+                </p>
+
+                <p id="publishedEditMessage" class="form-message"></p>
+
+                <div id="publishedParameterRows"></div>
+
+                <div class="task-management-actions">
+                    <button id="savePublishedParameters" class="primary-button">Save Published Parameters</button>
                 </div>
 
             </section>
@@ -209,13 +229,17 @@
 
                 <div class="results-header">
 
-                    <h2>Audit Log</h2>
+                    <h2>Review History & Published Corrections</h2>
 
                     <button id="refreshLogs" class="secondary-button">
                         Refresh
                     </button>
 
                 </div>
+
+                <p class="panel-description">
+                    Parameter-level decisions are recorded here. Use Edit Parameters to correct published values; original extraction and audit history are preserved.
+                </p>
 
                 <p id="logsMessage" class="form-message"></p>
 
@@ -227,16 +251,18 @@
                             <tr>
                                 <th>Time</th>
                                 <th>Task</th>
+                                <th>File</th>
                                 <th>Parameter</th>
-                                <th>Auditor</th>
+                                <th>Reviewer</th>
                                 <th>Action</th>
                                 <th>Comment</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
 
                         <tbody id="auditLogsBody">
                             <tr>
-                                <td colspan="6">Loading audit log...</td>
+                                <td colspan="8">Loading audit log...</td>
                             </tr>
                         </tbody>
 

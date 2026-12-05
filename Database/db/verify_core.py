@@ -79,11 +79,11 @@ def main() -> int:
         "SELECT name FROM sqlite_master WHERE type='trigger'")}
 
     expected_tables = {
-        "users", "category", "manufacturer", "component", "parameter_def",
-        "parameter_alias", "extraction_task", "extraction_param",
-        "component_parameter", "audit_log", "operation_log",
+        "users", "category", "manufacturer", "component", "datasheet",
+        "parameter_def", "parameter_alias", "extraction_task", "extraction_param",
+        "component_parameter", "audit_log", "operation_log", "rag_index",
     }
-    eq("11 张业务表齐全", tables, expected_tables)
+    eq("13 张业务表齐全", tables, expected_tables)
     eq("6 个视图齐全", views, {
         "v_component_list", "v_approved_parameter", "v_task_review",
         "v_pending_review", "v_task_overview", "v_extraction_detail",
@@ -110,6 +110,13 @@ def main() -> int:
     ok("提取结果有 review_status / review_comment",
        {"review_status", "review_comment"} <= ep_cols)
     ok("任务表不再存任务级审核状态", "review_status" not in task_cols)
+    ok("任务表不再存数据手册字段",
+       "datasheet_id" not in task_cols and "source_hash" not in task_cols)
+    ok("元器件指向数据手册",
+       "datasheet_id" in {r[1] for r in con.execute("PRAGMA table_info(component)")})
+    ok("RAG 索引挂在数据手册上",
+       "datasheet_id" in {r[1] for r in con.execute("PRAGMA table_info(rag_index)")}
+       and "source_hash" not in {r[1] for r in con.execute("PRAGMA table_info(rag_index)")})
     ok("审核日志指向 extraction_param", "extraction_param_id" in audit_cols and "task_id" not in audit_cols)
 
     print()

@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Elements
     const fileForm = document.getElementById("fileUploadForm");
-    const urlForm = document.getElementById("urlForm");
     const manualForm = document.getElementById("manualForm");
     const batchForm = document.getElementById("batchForm");
 
@@ -25,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentTaskId = null;
     let pollingVersion = 0;
 
-    // Load categories from the 11-table backend.
+    // Load categories from the 12-table backend.
     async function loadCategories() {
 
         try {
@@ -45,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const option = document.createElement("option");
 
                 option.value = category.name;
-                option.textContent = category.name;
+                option.textContent = getCategoryDisplayName(category.name);
 
                 select.appendChild(option);
 
@@ -60,6 +59,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     loadCategories();
+
+    let targetParameterOptions = [];
+
+    function appendTargetParameter(inputId, name) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const current = input.value
+            .split(/[,\n;]+/)
+            .map(value => value.trim())
+            .filter(Boolean);
+        if (!current.some(value => value.toLowerCase() === name.toLowerCase())) {
+            current.push(name);
+        }
+        input.value = current.join(", ");
+        input.focus();
+    }
+
+    function renderTargetParameterSuggestions(containerId, inputId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.replaceChildren();
+        targetParameterOptions.forEach(parameter => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "suggestion-chip";
+            button.textContent = parameter.display_name || parameter.canonical_name;
+            button.title = parameter.canonical_name;
+            button.addEventListener("click", () => {
+                appendTargetParameter(inputId, parameter.canonical_name);
+            });
+            container.appendChild(button);
+        });
+    }
+
+    async function loadTargetParameterOptions() {
+        try {
+            const result = await apiRequest("/api/parameters");
+            targetParameterOptions = (result.data?.items || [])
+                .filter(parameter => !String(parameter.canonical_name || "").startsWith("source_"));
+            renderTargetParameterSuggestions("fileParameterSuggestions", "fileTargetParameters");
+        } catch (error) {
+            console.error("Parameter dictionary load error:", error);
+        }
+    }
+
+    loadTargetParameterOptions();
 
     // ------------------------------------
     // Tab switching
@@ -178,6 +223,19 @@ document.addEventListener("DOMContentLoaded", () => {
         taskPanel.hidden = false;
 
         document.getElementById("taskId").textContent = taskId;
+        let reviewLink = document.getElementById('reviewFileLink');
+        if (!reviewLink) {
+            reviewLink = document.createElement('a');
+            reviewLink.id = 'reviewFileLink';
+            reviewLink.className = 'primary-button';
+            reviewLink.textContent = 'Review this file';
+            document.getElementById('taskPanel').appendChild(reviewLink);
+        }
+        let reviewer = false;
+        try { reviewer = ['admin','auditor'].includes(JSON.parse(localStorage.getItem('currentUser') || '{}').role); } catch {}
+        reviewLink.hidden = !reviewer || status !== 'success' || !task.pending_count;
+        reviewLink.href = 'audit.html?task=' + encodeURIComponent(taskId);
+
 
         document.getElementById("taskStatus").textContent = "pending";
 
@@ -231,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.getElementById("refreshTask").disabled = false;
 
-        for (let i = 0; i < 300; i++) {
+        for (let i = 0; i < 1800; i++) {
 
             if (thisVersion !== pollingVersion) {
                 return;
@@ -257,7 +315,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 document.getElementById("pollMessage").textContent =
-                    "Background processing in progress. Please wait...";
+                    task.status === "processing"
+                        ? "RAG is indexing and extracting the PDF. Large datasheets can take several minutes; keep this tab open."
+                        : "Background processing in progress. Please wait...";
 
             } catch (error) {
 
@@ -302,8 +362,73 @@ document.addEventListener("DOMContentLoaded", () => {
         const reviewStatus = task.review_state || task.review_status || "unknown";
 
         document.getElementById("taskId").textContent = taskId;
+        let reviewLink = document.getElementById('reviewFileLink');
+        if (!reviewLink) {
+            reviewLink = document.createElement('a');
+            reviewLink.id = 'reviewFileLink';
+            reviewLink.className = 'primary-button';
+            reviewLink.textContent = 'Review this file';
+            document.getElementById('taskPanel').appendChild(reviewLink);
+        }
+        let reviewer = false;
+        try { reviewer = ['admin','auditor'].includes(JSON.parse(localStorage.getItem('currentUser') || '{}').role); } catch {}
+        reviewLink.hidden = !reviewer || status !== 'success' || !task.pending_count;
+        reviewLink.href = 'audit.html?task=' + encodeURIComponent(taskId);
+
+        let resultsLink = document.getElementById('viewResultsLink');
+        if (!resultsLink) {
+            resultsLink = document.createElement('a');
+            resultsLink.id = 'viewResultsLink';
+            resultsLink.className = 'secondary-button';
+            resultsLink.textContent = 'View All Results';
+            resultsLink.href = 'tasks.html';
+            document.getElementById('taskPanel').appendChild(resultsLink);
+        }
+        resultsLink.hidden = status !== 'success';
+
+        let newTaskLink = document.getElementById('newTaskLink');
+        if (!newTaskLink) {
+            newTaskLink = document.createElement('a');
+            newTaskLink.id = 'newTaskLink';
+            newTaskLink.className = 'secondary-button';
+            newTaskLink.textContent = 'Create Another Task';
+            newTaskLink.href = 'extraction.html';
+            document.getElementById('taskPanel').appendChild(newTaskLink);
+        }
+        newTaskLink.hidden = status !== 'success';
 
         document.getElementById("taskStatus").textContent = status;
+
+        const stageLabels = {
+            queued: "Queued",
+            checking_database: "Checking approved database values",
+            using_database: "Using approved database values",
+            preparing_rag: "Preparing RAG",
+            checking_index: "Checking RAG index",
+            parsing_pdf: "Parsing PDF",
+            building_index: "Building parent blocks",
+            embedding_pdf: "Embedding PDF",
+            saving_index: "Saving RAG index",
+            index_ready: "RAG index ready",
+            extracting: "Extracting parameters",
+            finalizing: "Finalizing results",
+            done: "Completed",
+            failed: "Failed"
+        };
+        const stage = task.progress_stage || "";
+        document.getElementById("taskStage").textContent =
+            stageLabels[stage] || stage || "-";
+        const progressCurrent = Number(task.progress_current || 0);
+        const progressTotal = Number(task.progress_total || 0);
+        const progressUnit = stage === "embedding_pdf"
+            ? " parent blocks"
+            : (stage === "extracting" ? " parameters" : "");
+        document.getElementById("taskProgress").textContent =
+            progressTotal > 0
+                ? `${progressCurrent} / ${progressTotal}${progressUnit}`
+                : (stage === "done" ? "Completed" : "-");
+        document.getElementById("taskProgressMessage").textContent =
+            task.progress_message || "";
 
         const reviewLabels = {
             empty: "No extracted parameters",
@@ -437,7 +562,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const basic = document.createElement("p");
 
         basic.textContent =
-            `Manufacturer: ${component.manufacturer || "-"} | Category: ${component.category || "-"}`;
+            `Manufacturer: ${component.manufacturer || "-"} | Category: ${getCategoryDisplayName(component.category) || "-"}`;
 
         card.appendChild(basic);
 
@@ -447,17 +572,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (parameters.length > 0) {
 
             const table = document.createElement("table");
+            const showConfidence = canViewConfidence();
 
             const thead = document.createElement("thead");
-
-            thead.innerHTML = `
-                <tr>
-                    <th>Parameter Name</th>
-                    <th>Parameter Value</th>
-                    <th>Unit</th>
-                    <th>Confidence</th>
-                </tr>
-            `;
+            const headers = [
+                "Parameter Name",
+                "Parameter Value",
+                "Unit",
+                ...(showConfidence ? ["Confidence"] : []),
+                "Source Page",
+                "Review Status"
+            ];
+            thead.innerHTML = `<tr>${headers.map(label => `<th>${label}</th>`).join("")}</tr>`;
 
             table.appendChild(thead);
 
@@ -475,9 +601,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const values = [
                     parameter.name,
-                    value,
-                    parameter.unit || "-",
-                    parameter.confidence ?? "-"
+                    getDisplayValue(value, parameter.unit),
+                    getUnitDisplay(value, parameter.unit) || "-",
+                    ...(showConfidence ? [parameter.confidence ?? "-"] : []),
+                    parameter.source?.page ?? "-",
+                    parameter.review_status || "pending"
                 ];
 
                 values.forEach(value => {
@@ -566,6 +694,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             formData.append("file", file);
 
+            formData.append(
+                "parameter_names",
+                document.getElementById("fileTargetParameters").value.trim()
+            );
+
             const result = await apiRequest(
                 "/api/tasks/upload",
                 {
@@ -586,75 +719,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showMessage(
                 "fileMessage",
-                error.message,
-                "error"
-            );
-
-        });
-
-    });
-
-    // ------------------------------------
-    // URL extraction
-    // ------------------------------------
-
-    urlForm.addEventListener("submit", async event => {
-
-        event.preventDefault();
-
-        const url = document.getElementById("sourceUrl").value.trim();
-
-        let parsedUrl;
-
-        try {
-
-            parsedUrl = new URL(url);
-
-        } catch {
-
-            showMessage(
-                "urlMessage",
-                "Please enter a valid URL.",
-                "error"
-            );
-
-            return;
-
-        }
-
-        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-
-            showMessage(
-                "urlMessage",
-                "Only HTTP and HTTPS URLs are supported.",
-                "error"
-            );
-
-            return;
-
-        }
-
-        const button = urlForm.querySelector("button[type=submit]");
-
-        await runWithLoading(button, "Submitting...", async () => {
-
-            showMessage("urlMessage", "Creating URL extraction task...");
-
-            await submitJsonTask({
-                source_type: "url",
-                url: url
-            });
-
-            showMessage(
-                "urlMessage",
-                "URL extraction task created successfully.",
-                "success"
-            );
-
-        }).catch(error => {
-
-            showMessage(
-                "urlMessage",
                 error.message,
                 "error"
             );

@@ -1,0 +1,2012 @@
+[
+  {
+    "file": "ad4111.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "adc_resolution",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad5062.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad5755.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad5757.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad5764.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad5791.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad620.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad623.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad627.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7091r-5.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7091r.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7124-8.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7134.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7768.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7779.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7960.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad7980.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8000.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8001.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "temperature_range",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8009.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8011.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8021.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8041.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8099.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8132.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8152.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8237.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8250.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8421.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8422.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8429.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8436.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8555.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8675.pdf",
+    "before": 4,
+    "after": 4,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8676.pdf",
+    "before": 4,
+    "after": 4,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad8698.pdf",
+    "before": 4,
+    "after": 4,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ad9144.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp5062.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp5063.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7142.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7156.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7157.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7158.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7182.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7183.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adp7185.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adsp-bf535.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adsp-bf561.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adsp-bf592.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "aduc7023.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "aduc7032.pdf",
+    "before": 1,
+    "after": 3,
+    "added": "flash; ram",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "aduc7033.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "aduc7034.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "aduc7036.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "aduc7039.pdf",
+    "before": 2,
+    "after": 2,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adum360n-361n-362n-363n.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adum6221a.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adxl314.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adxl356-357-357b.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "adc_resolution",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adxl383 - 副本.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "adc_resolution",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "adxl383.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "adc_resolution",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "0a-esp8266ex_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "0a-esp8285_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-c3_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-c5_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-c61_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-c6_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-h2_datasheet_en.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "ram",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-p4_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s2-mini-2_esp32-s2-mini-2u_datasheet_en.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "flash",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s2-solo-2_esp32-s2-solo-2u_datasheet_en.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s2_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s3-mini-1_mini-1u_datasheet_en.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s3-pico-1_datasheet_en.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "ram",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s31-wroom-3_wroom-3u_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s31_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32-s3_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp32_datasheet_en.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp8684_datasheet_en.pdf",
+    "before": 0,
+    "after": 2,
+    "added": "flash; ram",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "esp8685_datasheet_en.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "flash",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32A103xx_Datasheet_v1.2.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32A490xx_Datasheet_v1.2.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32A503xx_Datasheet_v2.0.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32A508xx_Datasheet_v1.3.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32A513xx_Datasheet_v1.4.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32C103xx_Datasheet_v2.0.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32C113xx_Datasheet_v1.6.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32C231xx_Datasheet_v1.7.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M23",
+    "error": ""
+  },
+  {
+    "file": "GD32E505xx_Datasheet_v2.3.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32E507xx_Datasheet_v2.1.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32E508xx_Datasheet_v1.8.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32E513xx_Datasheet_v1.6.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32E517xx_Datasheet_v1.4.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32E518xx_Datasheet_v1.3.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32F101xx_Datasheet_v3.3.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "GD32F103xx_Datasheet_v3.3.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "GD32F105xx_Datasheet_v2.3.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "GD32F303xB_Datasheet_v1.1.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F303xx_Datasheet_v3.3.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F305xx_Datasheet_v3.1.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F307xx_Datasheet_v3.1.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F310xx_Datasheet_v2.2.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F330xx_Datasheet_v3.5.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F350xx_Datasheet_v3.3.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F403xx_Datasheet_v3.3.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F405xx_Datasheet_v2.8.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F407xx_Datasheet_v3.0.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F425xx_Datasheet_v1.8.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F427xx_Datasheet_v1.9.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F450xx_Datasheet_v2.9.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F470xx_Datasheet_v2.2.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "GD32F503xx_Datasheet_v0.9RC6.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32F505xx_Datasheet_v0.9RC5.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32F527xx_Datasheet_v1.8.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32F5HCxx_Datasheet_v1.0.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32G553xx_Datasheet_v2.0.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32H737xx_Datasheet_v2.0.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M7",
+    "error": ""
+  },
+  {
+    "file": "GD32H757xx_Datasheet_v2.1.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M7",
+    "error": ""
+  },
+  {
+    "file": "GD32H759xx_Datasheet_v2.3.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M7",
+    "error": ""
+  },
+  {
+    "file": "GD32H75Exx_Datasheet_v1.5.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M7",
+    "error": ""
+  },
+  {
+    "file": "GD32L233xx_Datasheet_v2.4.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M23",
+    "error": ""
+  },
+  {
+    "file": "GD32L235xx_Datasheet_v2.2.pdf",
+    "before": 2,
+    "after": 3,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M23",
+    "error": ""
+  },
+  {
+    "file": "GD32M531xx_Datasheet_v1.2.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "GD32VF103_Datasheet_v2.3.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32VF103xx_Datasheet_v1.7.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32VW553-MD1_Datasheet_v1.1.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32VW553-MINI_Datasheet_v1.3.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32VW553-UNIFI_Datasheet_v1.2.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32VW553xx_Datasheet_v1.6.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "GD32W515xx_Datasheet_v1.9.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "CN2103-Half-Bridge-Gate-Driver-DS60001929.pdf",
+    "before": 0,
+    "after": 1,
+    "added": "temperature_range",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "HV830-High-Voltage-EL-Lamp-Driver-IC-DS20005635.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "HV9150-Data-Sheet-DS20005689.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "m2gl_ds0124_pin_info_v6.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "MCP1602-2-MHz-500-mA-Synchronous-Buck-Regulator-with-Power-Good-DS20007185.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "MIC2605-and-MIC2606-Data-Sheet-DS20006620.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "MX-208-Sell-Sheet-DS00006583.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PD-9001GR-Sell-Sheet-00003973.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PD-OUT-SP11-Data-Sheet-DS00004098.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PD-POE-Extender-Data-Sheet-DS00004096.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PD77708T4+and+PD77708T3-8-Port-PoE-PSE-Manager-Data-Sheet-DS50003964.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PDS-104GO-Data-Sheet-DS00003529.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PDS-408G-Data-Sheet-DS00003432.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PIC16F13254-55-74-75-Microcontroller-Data-Sheet-DS40002669.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "adc_resolution",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PIC16F13256-76-Microcontroller-Data-Sheet-DS40002664.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "adc_resolution",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PIC18F26-45-46-55-56K42-Hi-Temp-Data-Sheet-DS40002245.pdf",
+    "before": 1,
+    "after": 1,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "PIC32CM-LE00-LS00-LS60-Family-Data-Sheet-DS60001615.pdf",
+    "before": 0,
+    "after": 3,
+    "added": "core; flash; ram",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M23",
+    "error": ""
+  },
+  {
+    "file": "USB2422-Data-Sheet-00001726.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "USX2422-Data-Sheet-00006485.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "ZL40292-20-Output-DB2000Q-Buffer-with-Ultra-Low-Additive-Jitter-DS20006911.pdf",
+    "before": 0,
+    "after": 0,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "stm32f100vc.pdf",
+    "before": 4,
+    "after": 5,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f101c4.pdf",
+    "before": 4,
+    "after": 5,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f101c8.pdf",
+    "before": 4,
+    "after": 5,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f101rc.pdf",
+    "before": 5,
+    "after": 6,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f101vf.pdf",
+    "before": 4,
+    "after": 6,
+    "added": "core; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f102c4.pdf",
+    "before": 4,
+    "after": 5,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f102c8.pdf",
+    "before": 4,
+    "after": 5,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f103c4.pdf",
+    "before": 4,
+    "after": 4,
+    "added": "",
+    "core_in_intro": false,
+    "core_extracted": false,
+    "core_value": null,
+    "error": ""
+  },
+  {
+    "file": "stm32f103c8.pdf",
+    "before": 4,
+    "after": 6,
+    "added": "adc_resolution; core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f103rc.pdf",
+    "before": 4,
+    "after": 5,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f103rf.pdf",
+    "before": 3,
+    "after": 5,
+    "added": "core; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32f105r8.pdf",
+    "before": 3,
+    "after": 4,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l011g4.pdf",
+    "before": 6,
+    "after": 7,
+    "added": "cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l031c6.pdf",
+    "before": 7,
+    "after": 8,
+    "added": "cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l041c6.pdf",
+    "before": 7,
+    "after": 8,
+    "added": "cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l051c6.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "core; cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l052c6.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "cpu_frequency; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l062k8.pdf",
+    "before": 7,
+    "after": 8,
+    "added": "cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l071c8.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "core; cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l072cb.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "cpu_frequency; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l073rz.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "cpu_frequency; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l081cz.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "core; cpu_frequency",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l082cz.pdf",
+    "before": 6,
+    "after": 8,
+    "added": "cpu_frequency; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32l100c6.pdf",
+    "before": 6,
+    "after": 7,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l100rc.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l151c6.pdf",
+    "before": 5,
+    "after": 6,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l151cc.pdf",
+    "before": 6,
+    "after": 7,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l151rd.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l151re.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l151zc.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l162rc.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l162rd.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32l162re.pdf",
+    "before": 7,
+    "after": 7,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M3",
+    "error": ""
+  },
+  {
+    "file": "stm32mp135c.pdf",
+    "before": 3,
+    "after": 3,
+    "added": "",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A7",
+    "error": ""
+  },
+  {
+    "file": "stm32mp151a.pdf",
+    "before": 2,
+    "after": 3,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A7 / Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "stm32mp151c.pdf",
+    "before": 2,
+    "after": 3,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A7 / Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "stm32mp153a.pdf",
+    "before": 2,
+    "after": 3,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A7 / Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "stm32mp157a.pdf",
+    "before": 2,
+    "after": 3,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A7 / Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "stm32mp157c.pdf",
+    "before": 2,
+    "after": 3,
+    "added": "core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A7 / Cortex-M4",
+    "error": ""
+  },
+  {
+    "file": "stm32mp231a.pdf",
+    "before": 0,
+    "after": 2,
+    "added": "core; ram",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A35 / Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "stm32mp231c.pdf",
+    "before": 0,
+    "after": 2,
+    "added": "core; ram",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-A35 / Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "stm32wb09ke.pdf",
+    "before": 1,
+    "after": 2,
+    "added": "adc_resolution",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32wb10cc.pdf",
+    "before": 5,
+    "after": 7,
+    "added": "adc_resolution; core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4 / Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32wb30ce.pdf",
+    "before": 4,
+    "after": 7,
+    "added": "adc_resolution; core; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4 / Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32wb55cc.pdf",
+    "before": 3,
+    "after": 6,
+    "added": "adc_resolution; core; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4 / Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32wba55hg.pdf",
+    "before": 5,
+    "after": 7,
+    "added": "core; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "stm32wba5mmg.pdf",
+    "before": 3,
+    "after": 5,
+    "added": "core; flash",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "stm32wba62cg.pdf",
+    "before": 5,
+    "after": 7,
+    "added": "adc_resolution; core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M33",
+    "error": ""
+  },
+  {
+    "file": "stm32wl54cc.pdf",
+    "before": 4,
+    "after": 6,
+    "added": "adc_resolution; core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4 / Cortex-M0+",
+    "error": ""
+  },
+  {
+    "file": "stm32wle5cc.pdf",
+    "before": 4,
+    "after": 6,
+    "added": "adc_resolution; core",
+    "core_in_intro": true,
+    "core_extracted": true,
+    "core_value": "Cortex-M4",
+    "error": ""
+  }
+]

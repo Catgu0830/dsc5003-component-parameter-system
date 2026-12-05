@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,23 +22,14 @@
             <h2>⚡ Component</h2>
 
             <a href="dashboard.html" class="active">Dashboard</a>
-
             <a href="components.html">Components</a>
-
             <a href="extraction.html">Parameter Extraction</a>
-
             <a href="tasks.html">Task Management</a>
-
             <a href="comparison.html">Parameter Comparison</a>
-
             <a href="audit.html">Audit Management</a>
-
             <a href="components-admin.html">Component Management</a>
-
             <a href="users.html">User Management</a>
-
             <a href="manufacturers.html">Manufacturers</a>
-
             <a href="logs.html">Operation Logs</a>
 
         </aside>
@@ -50,71 +40,88 @@
 
                 <div>
                     <h1>Dashboard</h1>
-                    <p class="user-info">
-                        Welcome to the Electronic Component Parameter Extraction System.
+                    <p class="user-info" id="welcomeSubtitle">
+                        Loading your workspace...
                     </p>
                 </div>
 
-                <div>
-                    <span id="userName" class="user-info">
-                        Loading...
-                    </span>
-
-                    <button
-                        id="logoutButton"
-                        class="logout-button"
-                    >
-                        Logout
-                    </button>
+                <div class="dashboard-user-actions">
+                    <span id="userName" class="user-info">Loading...</span>
+                    <button id="logoutButton" class="logout-button">Logout</button>
                 </div>
 
             </header>
 
-            <section class="stats-grid">
+            <section class="dashboard-hero">
 
-                <div class="stat-card">
-                    <p>Total Components</p>
-                    <h2 id="componentCount">-</h2>
+                <div>
+                    <p class="dashboard-eyebrow">WORKSPACE OVERVIEW</p>
+                    <h2 id="welcomeTitle">Welcome</h2>
+                    <p id="welcomeDescription" class="user-info">
+                        Loading your role-specific overview...
+                    </p>
                 </div>
 
-                <div class="stat-card">
-                    <p>Current User</p>
-                    <h2 id="currentRole">-</h2>
+                <div id="healthChips" class="health-row">
+                    <span class="health-chip">Checking system...</span>
                 </div>
 
-                <div class="stat-card">
-                    <p>System Status</p>
-                    <h2 id="systemStatus">Normal</h2>
+            </section>
+
+            <section id="kpiGrid" class="stats-grid dashboard-kpi-grid">
+                <div class="stat-card"><p>Loading</p><h2>-</h2></div>
+            </section>
+
+            <section class="content-card">
+
+                <div class="results-header">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p class="panel-description" id="quickActionsDescription">
+                            Shortcuts for your current role.
+                        </p>
+                    </div>
                 </div>
+
+                <div id="quickActions" class="quick-actions"></div>
 
             </section>
 
             <section class="content-card">
 
-                <h2>Component List</h2>
+                <div class="results-header">
+                    <div>
+                        <h2>Recent Tasks</h2>
+                        <p class="panel-description" id="recentTasksDescription">
+                            Your latest extraction tasks.
+                        </p>
+                    </div>
 
-                <table>
+                    <a id="viewAllTasks" class="secondary-button" href="tasks.html">
+                        View All
+                    </a>
+                </div>
 
-                    <thead>
-                        <tr>
-                            <th>Model</th>
-                            <th>Manufacturer</th>
-                            <th>Category</th>
-                            <th>Parameter Count</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="componentTable">
-
-                        <tr>
-                            <td colspan="4" class="empty-message">
-                                Loading component data...
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
+                <div class="table-wrapper">
+                    <table class="task-table dashboard-task-table">
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Source</th>
+                                <th>Model</th>
+                                <th>Status</th>
+                                <th>Review</th>
+                                <th>Progress</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTasksBody">
+                            <tr>
+                                <td colspan="7">Loading recent tasks...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
             </section>
 

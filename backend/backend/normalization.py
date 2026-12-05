@@ -10,7 +10,7 @@ PREFIX = {
     "p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6,
     "m": 1e-3, "": 1, "k": 1e3, "K": 1e3, "M": 1e6, "G": 1e9,
 }
-SPEC_PREFIX = "[原文] "
+SPEC_PREFIX = "[Source] "
 
 
 def _text(value, name, limit, required=False):
@@ -35,7 +35,15 @@ def _unit(value):
     value = (value.replace("ohms", "Ω").replace("ohm", "Ω")
                   .replace("Ohm", "Ω").replace("Ω", "Ω")
                   .replace("欧姆", "Ω").replace("伏", "V").replace("安", "A")
-                  .replace("赫兹", "Hz").replace(" ", ""))
+                  .replace("兆赫兹", "MHz").replace("兆赫", "MHz")
+                  .replace("千赫兹", "kHz").replace("千赫", "kHz")
+                  .replace("吉赫兹", "GHz").replace("吉赫", "GHz")
+                  .replace("赫兹", "Hz").replace("赫", "Hz")
+                  .replace("mhz", "MHz").replace("Mhz", "MHz")
+                  .replace("khz", "kHz").replace("Khz", "kHz")
+                  .replace("ghz", "GHz").replace("Ghz", "GHz")
+                  .replace("hz", "Hz").replace("HZ", "Hz")
+                  .replace(" ", ""))
     return value
 
 
@@ -139,18 +147,26 @@ def normalize_parameter(p, catalog, source=None, allow_missing_unit=True):
     data_type = definition["data_type"]
     raw_text = str(value).strip()
     if data_type == "numeric":
-        value_num, normalized_unit = numeric(
-            value, unit, definition["unit"], canonical, allow_missing_unit
-        )
-        value_text = None
-        if definition["unit"] and not normalized_unit:
-            warnings.append(f"{canonical}: missing unit; reviewer must correct it")
-        if value_num < 0:
-            warnings.append(f"{canonical}: negative value")
-        if canonical == "Tolerance" and not 0 <= value_num <= 100:
-            warnings.append("Tolerance: outside 0-100%")
+        try:
+            value_num, normalized_unit = numeric(
+                value, unit, definition["unit"], canonical, allow_missing_unit
+            )
+            value_text = None
+            if definition["unit"] and not normalized_unit:
+                warnings.append(f"{canonical}: missing unit; reviewer must correct it")
+            if value_num < 0:
+                warnings.append(f"{canonical}: negative value")
+            if canonical == "Tolerance" and not 0 <= value_num <= 100:
+                warnings.append("Tolerance: outside 0-100%")
+        except APIError:
+            value_num, normalized_unit, value_text = (
+                None,
+                definition["unit"] or _unit(unit) or None,
+                raw_text,
+            )
+            warnings.append(f"{canonical}: preserved as source text; review the range, conditions and units")
     else:
-        value_num, normalized_unit, value_text = None, None, raw_text
+        value_num, normalized_unit, value_text = None, definition["unit"], raw_text
 
     return {
         "parameter_id": parameter_id,
@@ -232,11 +248,14 @@ def normalize_component(raw, catalog, source=None, allow_missing_unit=True):
         snippet = spec.get("source", {}).get("snippet") if isinstance(spec.get("source"), dict) else None
         if not isinstance(snippet, str) or not snippet.strip():
             snippet = value_text
+        context = spec.get('source', {}).get('context') if isinstance(spec.get('source'),dict) else None
+        if context:
+            snippet = str(context) + '\nSource excerpt:\n' + snippet
         if isinstance(source_page, bool) or not isinstance(source_page, int) or source_page < 1:
             source_page = None
         raw_name = _unique(seen, SPEC_PREFIX + label)
         normalized.append({
-            "parameter_id": None,
+            "parameter_id": catalog.parameter(label)["parameter_id"] if catalog.parameter(label) else None,
             "canonical_name": label,
             "raw_name": raw_name,
             "raw_value": value_text,
@@ -252,7 +271,7 @@ def normalize_component(raw, catalog, source=None, allow_missing_unit=True):
     return {
         "model": model,
         "manufacturer": manufacturer,
-        "category": category_name,
+        "category": category_def["name"] if category_def else category_name,
         "category_id": category_def["category_id"] if category_def else None,
         "package": package,
         "parameters": normalized,

@@ -4,7 +4,7 @@
 // Backend API Integration
 // ========================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     // Check authentication
     if (!getToken()) {
@@ -63,19 +63,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Display category labels in English
     function getCategoryLabel(category) {
+        return getCategoryDisplayName(category) || safeText(category);
+    }
 
-        const labels = {
-            resistor: "Resistor",
-            capacitor: "Capacitor",
-            diode: "Diode",
-            transistor: "Transistor",
-            ic: "Integrated Circuit",
-            inductor: "Inductor",
-            other: "Other"
-        };
-
-        return labels[String(category).toLowerCase()] || safeText(category);
-
+    async function loadCategoryOptions() {
+        const select = document.getElementById("componentCategory");
+        if (!select) {
+            return;
+        }
+        try {
+            const response = await apiRequest("/api/categories");
+            const categories = response.data?.items || [];
+            select.innerHTML = '<option value="">All Categories</option>';
+            categories.forEach(category => {
+                const option = document.createElement("option");
+                option.value = category.name;
+                option.textContent = getCategoryDisplayName(category.name);
+                select.appendChild(option);
+            });
+        } catch (error) {
+            console.error("Category load error:", error);
+        }
     }
 
     // ------------------------------------
@@ -460,7 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return "Missing";
         }
 
-        return `${normalized.value}${normalized.unit || defaultUnit ? " " + (normalized.unit || defaultUnit) : ""}`;
+        return formatValueWithUnit(normalized.value, normalized.unit || defaultUnit, "Missing");
 
     }
 
@@ -620,6 +628,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const nameCell = document.createElement("td");
 
             nameCell.textContent = parameterName;
+            const status = document.createElement("small");
+            status.style.cssText = "display:block;color:#64748b;font-weight:normal;margin-top:6px";
+            status.textContent = row.status || "";
+            nameCell.appendChild(status);
 
             nameCell.className = "parameter-name-cell";
 
@@ -667,13 +679,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     td.className = "comparison-missing";
 
-                    td.textContent = "Missing";
+                    td.textContent = "Not extracted";
 
                 } else {
 
                     td.textContent =
                         formatValue(value, row.unit || "");
 
+                    const original = Array.isArray(row.values) ? row.values[index] : null;
+                    if (original && original.sources && original.sources.length) {
+                        const details = document.createElement("details");
+                        const summary = document.createElement("summary");
+                        summary.textContent = "Source & scope";
+                        details.appendChild(summary);
+                        const scope = document.createElement("p");
+                        scope.textContent = original.scope || "";
+                        details.appendChild(scope);
+                        original.sources.forEach(source => {
+                            const paragraph = document.createElement("p");
+                            paragraph.textContent = `Page ${source.page || "?"}: ${source.raw_value || source.snippet || ""}`;
+                            details.appendChild(paragraph);
+                        });
+                        td.appendChild(details);
+                    }
                     if (isDifferent) {
 
                         td.className = "comparison-different";
@@ -922,6 +950,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // ------------------------------------
 
     renderSelected();
+
+    await loadCategoryOptions();
 
     loadComponents();
 

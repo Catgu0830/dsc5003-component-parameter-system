@@ -33,7 +33,7 @@
         <header class="topbar">
             <div>
                 <h1>Component Management</h1>
-                <p class="user-info">Create, edit and delete component identity records. Parameters remain review-controlled.</p>
+                <p class="user-info">Create, edit and delete component identity records. Parameter values are adjusted by auditors after publication.</p>
             </div>
             <button id="backHome" class="logout-button">Back to Dashboard</button>
         </header>
@@ -53,7 +53,8 @@
                     </div>
                     <div class="filter-field">
                         <label for="componentCategory">Category *</label>
-                        <select id="componentCategory" required></select>
+                        <input id="componentCategory" list="componentCategoryList" placeholder="Select or type a category" required>
+                        <datalist id="componentCategoryList"></datalist>
                     </div>
                     <div class="filter-field">
                         <label for="componentPackage">Package</label>

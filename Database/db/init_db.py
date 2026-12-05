@@ -27,6 +27,7 @@ TABLES = [
     "category",
     "manufacturer",
     "component",
+    "datasheet",
     "parameter_def",
     "parameter_alias",
     "extraction_task",
@@ -34,6 +35,7 @@ TABLES = [
     "component_parameter",
     "audit_log",
     "operation_log",
+    "rag_index",
 ]
 
 # (说明, 期望值为 0 的检查 SQL)

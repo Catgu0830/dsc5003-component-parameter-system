@@ -35,7 +35,7 @@ def export_data(data, compare=False):
         names = [names[key] for key in sorted(names)]
         rows = [
             ["component_id", "model", "manufacturer", "category", "package"]
-            + [label for parameter in names for label in (parameter["name"], parameter["name"] + "_unit")]
+            + [label for parameter in names for label in (parameter["name"], parameter["name"] + "_unit", parameter["name"] + "_source_pages", parameter["name"] + "_source_text")]
         ]
         for component in components:
             mapping = {p["parameter_id"]: p for p in component["parameters"]}
@@ -48,7 +48,8 @@ def export_data(data, compare=False):
             ]
             for parameter in names:
                 found = mapping.get(parameter["parameter_id"])
-                row.extend([found["value"], found["unit"]] if found else [None, None])
+                sources = found.get('sources', []) if found else []
+                row.extend([found["value"], found["unit"], ', '.join(str(s['page']) for s in sources if s['page']), '\n'.join(s['snippet'] or s['raw_value'] for s in sources)] if found else [None, None, None, None])
             rows.append([safe_cell(value) for value in row])
         if fmt == "csv":
             stream = io.StringIO(newline="")

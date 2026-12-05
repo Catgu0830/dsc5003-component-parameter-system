@@ -76,10 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
             keyword: document.getElementById("keyword").value.trim(),
             category: document.getElementById("category").value,
-            manufacturer: document.getElementById("manufacturer").value.trim(),
-            package: document.getElementById("package").value.trim(),
-            voltageMin: document.getElementById("voltageMin").value,
-            voltageMax: document.getElementById("voltageMax").value
+            manufacturer: document.getElementById("manufacturer").value
         };
     }
 
@@ -105,17 +102,14 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("keyword").value = state.keyword || "";
         document.getElementById("category").value = state.category || "";
         document.getElementById("manufacturer").value = state.manufacturer || "";
-        document.getElementById("package").value = state.package || "";
-        document.getElementById("voltageMin").value = state.voltageMin || "";
-        document.getElementById("voltageMax").value = state.voltageMax || "";
         currentPage = 1;
         loadComponents();
     }
 
-    function deleteSelectedFilter() {
+    async function deleteSelectedFilter() {
         const name = document.getElementById("savedFilterSelect").value;
         if (!name) return;
-        if (!confirm(`Delete saved filter "${name}"?`)) return;
+        if (!(await confirmDialog(`Delete saved filter "${name}"?`, "Delete Saved Filter", "Delete"))) return;
         const filters = readSavedFilters();
         delete filters[name];
         writeSavedFilters(filters);
@@ -123,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
         searchMessage.textContent = "Filter deleted.";
     }
 
-    // Load categories from the 11-table backend.
+    // Load categories from the 12-table backend.
     async function loadCategories() {
 
         try {
@@ -141,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const option = document.createElement("option");
 
                 option.value = category.name;
-                option.textContent = category.name;
+                option.textContent = getCategoryDisplayName(category.name);
 
                 select.appendChild(option);
 
@@ -153,6 +147,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+    }
+
+    // Load manufacturers for the filter dropdown.
+    async function loadManufacturers() {
+        try {
+            const result = await apiRequest("/api/manufacturers?page=1&page_size=100");
+            const manufacturers = result.data?.items || [];
+            const select = document.getElementById("manufacturer");
+            select.innerHTML = '<option value="">All Manufacturers</option>';
+            manufacturers.forEach(manufacturer => {
+                const option = document.createElement("option");
+                option.value = manufacturer.name;
+                option.textContent = manufacturer.short_name
+                    ? `${manufacturer.name} (${manufacturer.short_name})`
+                    : manufacturer.name;
+                select.appendChild(option);
+            });
+        } catch (error) {
+            console.error("Manufacturer load error:", error);
+        }
     }
 
     // Load components
@@ -175,16 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("category").value;
 
         const manufacturer =
-            document.getElementById("manufacturer").value.trim();
-
-        const packageValue =
-            document.getElementById("package").value.trim();
-
-        const voltageMin =
-            document.getElementById("voltageMin").value;
-
-        const voltageMax =
-            document.getElementById("voltageMax").value;
+            document.getElementById("manufacturer").value;
 
         // Apply basic filters
         if (keyword) {
@@ -197,56 +202,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (manufacturer) {
             params.set("manufacturer", manufacturer);
-        }
-
-        if (packageValue) {
-            params.set("package", packageValue);
-        }
-
-        // Apply voltage range filter
-        if (voltageMin !== "" || voltageMax !== "") {
-
-            const min = voltageMin === ""
-                ? undefined
-                : Number(voltageMin);
-
-            const max = voltageMax === ""
-                ? undefined
-                : Number(voltageMax);
-
-            if (
-                (min !== undefined && !Number.isFinite(min)) ||
-                (max !== undefined && !Number.isFinite(max)) ||
-                (min !== undefined && min < 0) ||
-                (max !== undefined && max < 0) ||
-                (min !== undefined && max !== undefined && min > max)
-            ) {
-
-                searchMessage.textContent =
-                    "Please enter a valid voltage range. " +
-                    "The minimum value cannot exceed the maximum value.";
-
-                return;
-            }
-
-            const filter = {
-                name: "voltage",
-                unit: "V"
-            };
-
-            if (min !== undefined) {
-                filter.min = min;
-            }
-
-            if (max !== undefined) {
-                filter.max = max;
-            }
-
-            params.set(
-                "filters",
-                JSON.stringify([filter])
-            );
-
         }
 
         try {
@@ -321,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const values = [
                 component.model,
                 component.manufacturer,
-                component.category,
+                getCategoryDisplayName(component.category) || "-",
                 (component.parameters || []).length
             ];
 
@@ -384,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const basicInfo = [
                 ["Model", component.model],
                 ["Manufacturer", component.manufacturer],
-                ["Category", component.category],
+                ["Category", getCategoryDisplayName(component.category) || "-"],
                 ["Package", component.package],
                 ["Component ID", component.component_id],
                 ["Description", component.description]
@@ -428,10 +383,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     "-";
                 const unit = parameter.unit || "";
                 const valueText = String(value);
-                const displayUnit = unit && !valueText.includes(unit) ? ` ${unit}` : "";
 
                 p.textContent =
-                    `${parameter.name}: ${valueText}${displayUnit}`;
+                    `${parameter.name}: ${formatValueWithUnit(valueText, unit)}`;
 
                 detailContent.appendChild(p);
 
@@ -570,8 +524,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 const body = diffTable.querySelector("tbody");
                 data.rows.forEach(item => {
                     const row = document.createElement("tr");
-                    const from = item.from ? `${item.from.raw_value} ${item.from.unit || ""}`.trim() : "-";
-                    const to = item.to ? `${item.to.raw_value} ${item.to.unit || ""}`.trim() : "-";
+                    const from = item.from ? formatValueWithUnit(item.from.raw_value, item.from.unit) : "-";
+                    const to = item.to ? formatValueWithUnit(item.to.raw_value, item.to.unit) : "-";
                     [item.name, from, to, item.changed ? "Yes" : "No"].forEach(value => {
                         const cell = document.createElement("td");
                         cell.textContent = value;
@@ -612,8 +566,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function formatDate(value) {
         if (!value) return "-";
-        const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("en-US");
+        const date = parseServerDate(value);
+        return Number.isNaN(date.getTime()) ? String(value) : formatHongKongTime(value);
     }
 
     // Update pagination
@@ -706,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .addEventListener("click", deleteSelectedFilter);
 
     // Initialize page
-    loadCategories().finally(() => {
+    Promise.all([loadCategories(), loadManufacturers()]).finally(() => {
         renderSavedFilters();
         loadComponents();
         const requestedComponent =

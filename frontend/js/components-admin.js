@@ -18,26 +18,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     async function loadCurrentUser() {
-        const cached = localStorage.getItem("currentUser");
-        if (cached) {
-            try { currentUser = JSON.parse(cached); } catch { currentUser = null; }
-        }
-        if (!currentUser || !currentUser.role) {
-            const response = await apiRequest("/api/auth/me");
-            currentUser = response.data;
-            localStorage.setItem("currentUser", JSON.stringify(currentUser));
-        }
+        const response = await apiRequest("/api/auth/me");
+        currentUser = response.data;
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
     }
 
     async function loadCategories() {
         const response = await apiRequest("/api/categories");
-        const select = document.getElementById("componentCategory");
-        select.innerHTML = '<option value="">Select a category</option>';
+        const list = document.getElementById("componentCategoryList");
+        list.replaceChildren();
         (response.data?.items || []).forEach(category => {
             const option = document.createElement("option");
-            option.value = category.name;
-            option.textContent = category.name;
-            select.appendChild(option);
+            option.value = getCategoryDisplayName(category.name);
+            option.label = getCategoryDisplayName(category.name);
+            list.appendChild(option);
         });
     }
 
@@ -72,7 +66,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 component.component_id,
                 component.model,
                 component.manufacturer,
-                component.category,
+                getCategoryDisplayName(component.category) || "-",
                 component.package,
                 (component.parameters || []).length
             ].forEach(value => {
@@ -92,7 +86,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             remove.className = "danger-button table-action";
             remove.textContent = "Delete";
             remove.addEventListener("click", async () => {
-                if (!confirm(`Delete component "${component.model}"? Parameters will also be removed.`)) return;
+                if (!(await confirmDialog(`Delete component "${component.model}"? Parameters will also be removed.`, "Delete Component", "Delete"))) return;
                 try {
                     await apiRequest(`/api/components/${component.component_id}`, {
                         method: "DELETE",
@@ -117,7 +111,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("componentId").value = component.component_id;
             document.getElementById("componentModel").value = component.model || "";
             document.getElementById("componentManufacturer").value = component.manufacturer || "";
-            document.getElementById("componentCategory").value = component.category || "";
+            document.getElementById("componentCategory").value = getCategoryDisplayName(component.category) || "";
             document.getElementById("componentPackage").value = component.package || "";
             document.getElementById("componentDescription").value = component.description || "";
             document.getElementById("componentFormTitle").textContent = `Edit Component #${componentId}`;
@@ -155,6 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 show("componentMessage", "Component created.", "success");
             }
             resetForm();
+            show("componentMessage", componentId ? "Component updated." : "Component created.", "success");
             await loadComponents();
         } catch (error) {
             show("componentMessage", error.message, "error");
@@ -184,7 +179,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
         await loadCurrentUser();
         if (currentUser.role !== "admin") {
-            document.querySelectorAll("form, button").forEach(element => element.disabled = true);
+            document.querySelectorAll("form input, form select, form button").forEach(element => element.disabled = true);
             show("componentListMessage", "Only administrators can manage components.", "error");
             return;
         }

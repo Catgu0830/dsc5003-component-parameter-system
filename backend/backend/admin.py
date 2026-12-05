@@ -120,13 +120,13 @@ def manufacturers():
 
 
 @bp.post("/manufacturers")
-@login_required("admin", "auditor")
+@login_required("admin")
 def create_manufacturer():
     return save_manufacturer()
 
 
 @bp.put("/manufacturers/<int:manufacturer_id>")
-@login_required("admin", "auditor")
+@login_required("admin")
 def update_manufacturer(manufacturer_id):
     return save_manufacturer(manufacturer_id)
 

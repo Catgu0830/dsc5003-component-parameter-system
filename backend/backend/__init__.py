@@ -4,18 +4,33 @@ from pathlib import Path
 
 import click
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from itsdangerous import URLSafeTimedSerializer
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import generate_password_hash
 
 from .common import APIError, ok
 from .db import get_db, init_db, log
+from .rag_config import load_rag_config
 
 
 def create_app(test_config=None):
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parent.parent.parent
     load_dotenv(root / ".env")
+    rag_config_name = os.getenv("RAG_CONFIG_FILE", "rag_config.json")
+    rag_config_path = Path(rag_config_name)
+    if not rag_config_path.is_absolute():
+        rag_config_path = root / rag_config_path
+    rag_config = load_rag_config(rag_config_path)
+    if not rag_config.get("api_key"):
+        key_file = root / "API-Key.txt"
+        if key_file.exists():
+            try:
+                key_value = key_file.read_text(encoding="utf-8-sig").strip()
+                if key_value:
+                    rag_config["api_key"] = key_value
+            except OSError:
+                pass
     app = Flask(__name__, instance_path=str(root / "instance"))
     app.json.ensure_ascii = False
     instance = Path(app.instance_path)
@@ -23,6 +38,7 @@ def create_app(test_config=None):
         SECRET_KEY=os.getenv("SECRET_KEY", "dsc5003-dev-secret-change-me"),
         DATABASE=os.getenv("DATABASE", str(instance / "components.sqlite3")),
         UPLOAD_DIR=str(instance / "uploads"),
+        RAG_INDEX_DIR=os.getenv("RAG_INDEX_DIR", str(instance / "rag_index")),
         MAX_CONTENT_LENGTH=int(os.getenv("MAX_UPLOAD_MB", "20")) * 1024 * 1024,
         TOKEN_HOURS=int(os.getenv("TOKEN_HOURS", "24")),
         MAX_RETRIES=int(os.getenv("MAX_RETRIES", "3")),
@@ -36,8 +52,21 @@ def create_app(test_config=None):
         URL_ALLOWED_HOSTS=[
             x.strip() for x in os.getenv("URL_ALLOWED_HOSTS", "").split(",") if x.strip()
         ],
-        PDF_EXTRACTION_MODE=os.getenv("PDF_EXTRACTION_MODE", "verbatim"),
+        PDF_EXTRACTION_MODE=rag_config["pdf_extraction_mode"],
         EXTRACTION_MODE=os.getenv("EXTRACTION_MODE", "rules"),
+        RAG_CONFIG_FILE=str(rag_config_path),
+        RAG_API_KEY=(
+            rag_config["api_key"]
+            or os.getenv("DASHSCOPE_API_KEY", "")
+            or os.getenv("OPENAI_API_KEY", "")
+        ),
+        RAG_STRICT=rag_config["strict"],
+        RAG_PARAMETER_LIMIT=rag_config["parameter_limit"],
+        RAG_MAX_PAGES=rag_config["max_pages"],
+        RAG_MODEL=rag_config["model"],
+        RAG_BASE_URL=rag_config["base_url"],
+        RAG_EMBED_MODEL=rag_config["embedding_model"],
+        RAG_TEMPERATURE=rag_config["temperature"],
         LLM_API_BASE=os.getenv("LLM_API_BASE", "https://api.openai.com/v1"),
         LLM_API_KEY=os.getenv("LLM_API_KEY", ""),
         LLM_MODEL=os.getenv("LLM_MODEL", ""),
@@ -45,11 +74,12 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
-    if app.config["PDF_EXTRACTION_MODE"] not in ("verbatim", "legacy"):
+    if app.config["PDF_EXTRACTION_MODE"] not in ("rag", "verbatim", "legacy"):
         raise ValueError("Invalid PDF_EXTRACTION_MODE")
     if app.config["EXTRACTION_MODE"] not in ("rules", "llm", "hybrid"):
         raise ValueError("Invalid EXTRACTION_MODE")
     Path(app.config["UPLOAD_DIR"]).mkdir(parents=True, exist_ok=True)
+    Path(app.config["RAG_INDEX_DIR"]).mkdir(parents=True, exist_ok=True)
     init_db(app.config["DATABASE"])
     app.extensions["auth_serializer"] = URLSafeTimedSerializer(
         app.config["SECRET_KEY"], salt="dsc5003-auth"
@@ -68,6 +98,23 @@ def create_app(test_config=None):
 
     for blueprint in (auth, catalog, components, tasks, audit, admin, exports, search):
         app.register_blueprint(blueprint)
+
+    @app.get('/')
+    def review_ui():
+        from flask import redirect
+        return redirect('/frontend/login.html')
+
+    @app.get('/legacy')
+    def legacy_review_ui():
+        return send_from_directory(root / 'web', 'index.html')
+
+    @app.get('/frontend/<path:filename>')
+    def supplied_frontend(filename):
+        return send_from_directory(root / 'frontend', filename)
+
+    @app.get('/web/<path:filename>')
+    def review_assets(filename):
+        return send_from_directory(root / 'web', filename)
 
     @app.teardown_appcontext
     def close_db(error):
@@ -120,7 +167,7 @@ def create_app(test_config=None):
     @app.get("/api/health")
     def health():
         get_db().execute("SELECT 1")
-        return ok({"status": "ok", "database": "sqlite", "schema": "11-table", "extraction_mode": app.config["EXTRACTION_MODE"]})
+        return ok({"status": "ok", "release": "2026-11-26-db-contract", "database": "sqlite", "schema": "13-table", "extraction_mode": app.config["EXTRACTION_MODE"], "pdf_extraction_mode": app.config["PDF_EXTRACTION_MODE"]})
 
     @app.cli.command("init-db")
     def initialize():

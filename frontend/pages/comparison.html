@@ -12,7 +12,14 @@
 
     <script src="../js/api.js" defer></script>
     <script src="../js/comparison.js" defer></script>
-</head>
+<style>
+.comparison-table {table-layout:fixed;width:100%;}
+#comparisonTable {table-layout:fixed;width:100%;}
+.comparison-table td, .comparison-table th, #comparisonTable td, #comparisonTable th {white-space:normal!important;overflow-wrap:anywhere;max-width:420px;}
+#comparisonBody td {white-space:normal!important;overflow-wrap:anywhere;}
+details {font-size:12px;text-align:left;margin-top:8px;max-width:420px;white-space:normal;overflow-wrap:anywhere;}
+summary {cursor:pointer;color:#345fa8;}
+</style></head>
 
 <body>
 
@@ -78,12 +85,6 @@
                 <select id="componentCategory">
 
                     <option value="">All Categories</option>
-                    <option value="resistor">Resistor</option>
-                    <option value="capacitor">Capacitor</option>
-                    <option value="diode">Diode</option>
-                    <option value="transistor">Transistor</option>
-                    <option value="ic">Integrated Circuit</option>
-                    <option value="inductor">Inductor</option>
 
                 </select>
 
@@ -223,7 +224,7 @@
                     <h2>Comparison Results</h2>
 
                     <p class="panel-description">
-                        Automatically align matching parameters and highlight differences and missing values.
+                        Key specifications only. Feature summaries may cover several ordering variants: check the source before choosing a part. Unextracted values are not differences.
                     </p>
                 </div>
 

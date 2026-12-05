@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import sqlite3
 import uuid
 from pathlib import Path
 
@@ -10,9 +11,10 @@ from flask import Blueprint, current_app, g, request
 from .auth import login_required
 from .catalog import load_catalog
 from .common import APIError, body, confirmed, integer, ok, pagination, text
-from .db import get_db, log, utc_now
+from . import identity
+from .db import ensure_datasheet, get_db, log, utc_now
 from .normalization import normalize_component
-from .sources import check_xlsx, table_records, validate_url
+from .sources import check_xlsx, table_records
 
 bp = Blueprint("tasks", __name__, url_prefix="/api/tasks")
 
@@ -53,7 +55,7 @@ def _review_counts(db, task_id):
 
 def _parameter_payload(row):
     parameter_id = row["parameter_id"]
-    name = row["display_name"] or row["canonical_name"] or row["raw_name"]
+    name = (row["display_name"] or row["canonical_name"] or row["raw_name"]).replace('[原文] ', '[Source] ')
     return {
         "extraction_param_id": row["extraction_param_id"],
         "task_id": row["task_id"],
@@ -72,7 +74,7 @@ def _parameter_payload(row):
         "review_comment": row["review_comment"],
         "reviewed_by": row["reviewed_by"],
         "reviewed_time": row["reviewed_time"],
-        "is_specification": row["raw_name"].startswith("[原文] "),
+        "is_specification": row["raw_name"].startswith(("[Source] ", "[原文] ")),
     }
 
 
@@ -140,25 +142,55 @@ def _warnings_for_task(db, task_id):
     return warnings if isinstance(warnings, list) else []
 
 
+def review_revision(db, task):
+    import hashlib
+    fields = [task[k] for k in ('extracted_model','extracted_manufacturer','extracted_category','extracted_package','component_id','status')]
+    rows = db.execute('SELECT extraction_param_id,parameter_id,raw_name,raw_value,value_num,unit,review_status FROM extraction_param WHERE task_id=? ORDER BY extraction_param_id',(task['task_id'],)).fetchall()
+    return hashlib.sha256(json.dumps([fields,[list(r) for r in rows]],ensure_ascii=False).encode('utf-8')).hexdigest()
+
+
+def _source_sha256(db, row):
+    """Content hash of the datasheet behind this task's component."""
+    if not row["component_id"]:
+        return None
+    found = db.execute(
+        "SELECT d.source_hash FROM component c "
+        "JOIN datasheet d ON d.datasheet_id = c.datasheet_id "
+        "WHERE c.component_id=?",
+        (row["component_id"],),
+    ).fetchone()
+    return found["source_hash"] if found else None
+
+
 def serialize_task(row, detail=False):
     db = get_db()
     counts = _review_counts(db, row["task_id"])
     source = _display_source(row)
     result = {
         "task_id": row["task_id"],
+        "review_revision": review_revision(db, row) if detail else None,
         "user_id": row["user_id"],
         "component_id": row["component_id"],
         "source_type": row["source_type"],
         "source_location": source,
         "original_filename": source if row["source_type"] in ("pdf", "csv", "excel") else None,
         "source_file": bool(row["source_location"] and row["source_type"] in ("pdf", "csv", "excel")),
-        "source_sha256": row["source_hash"],
+        "source_sha256": _source_sha256(db, row),
+        "requested_parameter_ids": (
+            json.loads(row["requested_parameter_ids"])
+            if "requested_parameter_ids" in row.keys() and row["requested_parameter_ids"]
+            else []
+        ),
         "extracted_model": row["extracted_model"],
         "extracted_manufacturer": row["extracted_manufacturer"],
         "extracted_category": row["extracted_category"],
         "extracted_package": row["extracted_package"],
         "status": row["status"],
         "error_msg": row["error_msg"],
+        "progress_stage": row["progress_stage"] if "progress_stage" in row.keys() else None,
+        "progress_current": row["progress_current"] if "progress_current" in row.keys() else 0,
+        "progress_total": row["progress_total"] if "progress_total" in row.keys() else 0,
+        "progress_message": row["progress_message"] if "progress_message" in row.keys() else None,
         "retry_count": row["retry_count"],
         "created_time": row["created_time"],
         "started_time": row["started_time"],
@@ -220,28 +252,135 @@ def _write_params(db, task_id, component):
         )
 
 
+def _resolve_requested_parameter_ids(db, raw, catalog=None):
+    """Turn comma/newline names or a JSON list into a JSON id list."""
+    if raw is None:
+        return None
+    if isinstance(raw, str):
+        raw = raw.strip()
+        if not raw:
+            return None
+        if raw.startswith("["):
+            try:
+                raw = json.loads(raw)
+            except ValueError as exc:
+                raise APIError("parameter_names must be a JSON array or a comma-separated list") from exc
+        else:
+            raw = re.split(r"[,;\n]+", raw)
+    if not isinstance(raw, (list, tuple, set)):
+        raise APIError("parameter_names must be a list or a comma-separated string")
+
+    catalog = catalog or load_catalog(db)
+    by_id = {item["parameter_id"]: item for item in catalog.parameters}
+    resolved = []
+    for item in raw:
+        token = str(item).strip()
+        if not token:
+            continue
+        if token.isdigit():
+            parameter = by_id.get(int(token))
+            if parameter is None:
+                raise APIError(f"Unknown parameter id: {token}")
+        else:
+            parameter = catalog.parameter(token)
+            if parameter is None:
+                parameter = _create_custom_parameter(db, token)
+        resolved.append(parameter["parameter_id"])
+    return json.dumps(sorted(set(resolved))) if resolved else None
+
+
+def _create_custom_parameter(db, name):
+    """Allow a target that is not in the dictionary yet.
+
+    The standard dictionary remains the source of truth; a new text parameter
+    is added once, and the reviewer can later map it to a standard parameter.
+    """
+    name = name.strip()
+    if not 1 <= len(name) <= 120:
+        raise APIError("Custom parameter name must be 1-120 characters")
+    existing = db.execute(
+        "SELECT * FROM parameter_def WHERE canonical_name=? COLLATE NOCASE",
+        (name,),
+    ).fetchone()
+    if existing is not None:
+        return existing
+    try:
+        cursor = db.execute(
+            "INSERT INTO parameter_def"
+            "(canonical_name,display_name,unit,data_type,category_id,description) "
+            "VALUES(?,?,?,?,?,?)",
+            (name, name, None, "text", None, "Created from a target-parameter input"),
+        )
+    except sqlite3.IntegrityError:
+        existing = db.execute(
+            "SELECT * FROM parameter_def WHERE canonical_name=? COLLATE NOCASE",
+            (name,),
+        ).fetchone()
+        if existing is not None:
+            return existing
+        raise
+    return {
+        "parameter_id": cursor.lastrowid,
+        "canonical_name": name,
+        "display_name": name,
+    }
+
+
+def _requested_ids(row):
+    raw = row["requested_parameter_ids"] if "requested_parameter_ids" in row.keys() else None
+    if not raw:
+        return None
+    try:
+        values = json.loads(raw)
+    except (TypeError, ValueError):
+        return None
+    return {int(value) for value in values if str(value).isdigit()}
+
+
+def _filter_selected_parameters(component, raw_ids):
+    ids = None
+    if isinstance(raw_ids, str):
+        try:
+            values = json.loads(raw_ids)
+            ids = {int(value) for value in values if str(value).isdigit()}
+        except (TypeError, ValueError):
+            ids = None
+    elif raw_ids:
+        ids = {int(value) for value in raw_ids}
+    if not ids:
+        return component
+    filtered = dict(component)
+    filtered["parameters"] = [
+        item for item in component.get("parameters", [])
+        if item.get("parameter_id") in ids
+    ]
+    return filtered
+
+
 def _insert_task(
     db,
     user_id,
     source_type,
     source_location,
-    source_hash,
     component,
     component_id=None,
     status="success",
     warnings=None,
+    requested_parameter_ids=None,
 ):
+    if status == "success":
+        component = _filter_selected_parameters(component, requested_parameter_ids)
     cursor = db.execute(
         "INSERT INTO extraction_task"
-        "(user_id,component_id,source_type,source_location,source_hash,extracted_model,"
-        "extracted_manufacturer,extracted_category,extracted_package,status,finished_time) "
+        "(user_id,component_id,source_type,source_location,requested_parameter_ids,"
+        "extracted_model,extracted_manufacturer,extracted_category,extracted_package,status,finished_time) "
         "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
         (
             user_id,
             component_id,
             source_type,
             source_location,
-            source_hash,
+            requested_parameter_ids,
             component.get("model"),
             component.get("manufacturer"),
             component.get("category"),
@@ -259,25 +398,22 @@ def _insert_task(
         "create",
         "task",
         task_id,
-        {"source_type": source_type, "warnings": warnings or []},
+        {"source_type": source_type, "warnings": warnings or [], "requested_parameter_ids": requested_parameter_ids},
     )
     return task_id
 
 
 def create_task(data, component_id=None):
     source_type = data.get("source_type", "manual")
-    if source_type not in ("manual", "url"):
+    if source_type == "url":
+        raise APIError("URL extraction has been removed; upload the PDF instead")
+    if source_type != "manual":
         raise APIError("For PDF/CSV/XLSX use /api/tasks/upload")
     db = get_db()
     catalog = load_catalog(db)
-    if source_type == "url":
-        location = text(data.get("url", data.get("source_location")), "url", 2000)
-        validate_url(location, current_app.config["URL_ALLOWED_HOSTS"])
-        with db:
-            task_id = _insert_task(
-                db, g.user["user_id"], "url", location, None, {}, component_id, status="pending"
-            )
-        return db.execute("SELECT * FROM extraction_task WHERE task_id=?", (task_id,)).fetchone()
+    requested = _resolve_requested_parameter_ids(
+        db, data.get("parameter_names", data.get("parameter_ids")), catalog
+    )
 
     records = data.get("components", [data.get("component", data)])
     if not isinstance(records, list) or len(records) != 1:
@@ -286,16 +422,24 @@ def create_task(data, component_id=None):
     if not component.get("model") or not component.get("manufacturer") or not component.get("category"):
         raise APIError("Manual entry requires model, manufacturer and category")
     with db:
+        created = identity.ensure_component(
+            db,
+            component.get("model"),
+            component.get("manufacturer"),
+            component.get("category"),
+            package=component.get("package"),
+            who=g.user["user_id"],
+        )
         task_id = _insert_task(
             db,
             g.user["user_id"],
             "manual",
             "manual",
-            None,
             component,
-            component_id,
+            component_id or created["component_id"],
             status="success",
             warnings=component.get("warnings"),
+            requested_parameter_ids=requested,
         )
     return db.execute("SELECT * FROM extraction_task WHERE task_id=?", (task_id,)).fetchone()
 
@@ -339,14 +483,14 @@ def list_tasks():
 
 
 @bp.post("")
-@login_required()
+@login_required("admin", "user")
 def post_task():
     row = create_task(body())
     return ok(serialize_task(row), 202)
 
 
 @bp.post("/batch")
-@login_required()
+@login_required("admin", "user")
 def post_batch():
     """FR-19: create several manual extraction tasks in one request."""
     data = body()
@@ -372,13 +516,21 @@ def post_batch():
     with db:
         tasks = []
         for component in components:
+            created = identity.ensure_component(
+                db,
+                component.get("model"),
+                component.get("manufacturer"),
+                component.get("category"),
+                package=component.get("package"),
+                who=g.user["user_id"],
+            )
             task_id = _insert_task(
                 db,
                 g.user["user_id"],
                 "manual",
                 "manual",
-                None,
                 component,
+                created["component_id"],
                 warnings=component.get("warnings"),
             )
             tasks.append(
@@ -391,7 +543,7 @@ def post_batch():
 
 
 @bp.post("/upload")
-@login_required()
+@login_required("admin", "user")
 def upload():
     file = request.files.get("file")
     if not file or not file.filename:
@@ -420,14 +572,24 @@ def upload():
             if b"\x00" in raw:
                 raise APIError("Invalid CSV content")
         db = get_db()
+        catalog = load_catalog(db)
         source_type = types[extension]
+        requested = _resolve_requested_parameter_ids(
+            db,
+            request.form.get("parameter_names", request.form.get("parameter_ids")),
+            catalog,
+        )
+        if source_type == "pdf" and not requested:
+            raise APIError("At least one target parameter is required for PDF extraction")
         source_hash = hashlib.sha256(raw).hexdigest()
+        # 数据手册按内容哈希登记一次；同一份 PDF 再上传只会复用同一条手册记录
+        if source_type == "pdf":
+            ensure_datasheet(db, source_hash, original)
 
         if source_type in ("csv", "excel"):
             records = table_records(destination, source_type)
             if not 1 <= len(records) <= 1000:
                 raise APIError("Import must contain 1-1000 component rows")
-            catalog = load_catalog(db)
             context = {
                 "type": source_type,
                 "location": str(destination),
@@ -446,14 +608,23 @@ def upload():
             with db:
                 tasks = []
                 for component in components:
+                    created = identity.ensure_component(
+                        db,
+                        component.get("model"),
+                        component.get("manufacturer"),
+                        component.get("category"),
+                        package=component.get("package"),
+                        who=g.user["user_id"],
+                    )
                     task_id = _insert_task(
                         db,
                         g.user["user_id"],
                         source_type,
                         str(destination),
-                        source_hash,
                         component,
+                        created["component_id"],
                         warnings=component.get("warnings"),
+                        requested_parameter_ids=requested,
                     )
                     tasks.append(
                         serialize_task(
@@ -475,12 +646,13 @@ def upload():
         with db:
             cursor = db.execute(
                 "INSERT INTO extraction_task"
-                "(user_id,source_type,source_location,source_hash,status) VALUES(?,?,?,?, 'pending')",
+                "(user_id,source_type,source_location,requested_parameter_ids,status) "
+                "VALUES(?,?,?,?, 'pending')",
                 (
                     g.user["user_id"],
                     source_type,
                     str(destination),
-                    source_hash,
+                    requested,
                 ),
             )
             log(
@@ -526,7 +698,7 @@ def source(task_id):
 
 
 @bp.post("/<int:task_id>/retry")
-@login_required()
+@login_required("admin", "user")
 def retry(task_id):
     db = get_db()
     with db:
@@ -577,7 +749,19 @@ def source_page(task_id, page_no):
     import pymupdf
     from flask import send_file
 
-    row = task_access(task_id)
+    db = get_db()
+    row = db.execute('SELECT * FROM extraction_task WHERE task_id=?', (task_id,)).fetchone()
+    if row is None:
+        raise APIError('Task not found', 404)
+    if g.user['role']=='user' and row['user_id']!=g.user['user_id']:
+        # A published component is shared, but unrelated/private draft pages are not.
+        published = db.execute('''SELECT 1 FROM component_parameter cp
+          JOIN extraction_param origin ON origin.extraction_param_id=cp.source_extraction_param_id
+          JOIN extraction_param evidence ON evidence.task_id=origin.task_id AND evidence.parameter_id=cp.parameter_id
+          WHERE origin.task_id=? AND evidence.source_page=? AND evidence.review_status='approved'
+          AND NOT EXISTS (SELECT 1 FROM extraction_param pending WHERE pending.task_id=origin.task_id AND pending.review_status='pending') LIMIT 1''', (task_id,page_no)).fetchone()
+        if not published:
+            raise APIError('This page is not referenced by a published parameter', 403)
     if row["source_type"] != "pdf" or not row["source_location"]:
         raise APIError("Source is not a PDF", 400)
     path = Path(row["source_location"]).resolve()

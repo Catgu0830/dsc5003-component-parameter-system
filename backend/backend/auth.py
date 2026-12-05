@@ -1,4 +1,4 @@
-"""Authentication with stateless signed tokens (the 11-table schema has no tokens table)."""
+"""Authentication with stateless signed tokens (the 12-table schema has no tokens table)."""
 import hashlib
 import time
 from datetime import datetime, timedelta, timezone

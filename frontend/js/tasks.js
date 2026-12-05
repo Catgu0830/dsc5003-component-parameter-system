@@ -19,6 +19,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentPage = 1;
     let totalPages = 1;
     let currentTaskId = null;
+    let detailPollTimer = null;
+
+    const pageUser = getCachedUser();
+    if (pageUser.role === "user") {
+        document.title = "My Results - Component Extractor";
+        const heading = document.querySelector(".topbar h1");
+        if (heading) heading.textContent = "My Results";
+        const description = document.querySelector(".topbar .user-info");
+        if (description) {
+            description.textContent = "View your extraction results and progress. Audit approval is not required to view them.";
+        }
+    }
 
     function getCachedUser() {
         try {
@@ -68,6 +80,26 @@ document.addEventListener("DOMContentLoaded", () => {
         return labels[status] || status || "-";
     }
 
+    function getProgressLabel(stage) {
+        const labels = {
+            queued: "Queued",
+            checking_database: "Checking approved database values",
+            using_database: "Using approved database values",
+            preparing_rag: "Preparing RAG",
+            checking_index: "Checking RAG index",
+            parsing_pdf: "Parsing PDF",
+            building_index: "Building parent blocks",
+            embedding_pdf: "Embedding PDF",
+            saving_index: "Saving RAG index",
+            index_ready: "RAG index ready",
+            extracting: "Extracting parameters",
+            finalizing: "Finalizing results",
+            done: "Completed",
+            failed: "Failed"
+        };
+        return labels[stage] || stage || "-";
+    }
+
     // Source type labels
     function getSourceLabel(source) {
 
@@ -90,13 +122,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!value) return "-";
 
-        const date = new Date(value);
+        const date = parseServerDate(value);
 
         if (Number.isNaN(date.getTime())) {
             return String(value);
         }
 
-        return date.toLocaleString("en-US");
+        return formatHongKongTime(value);
     }
 
     // Display messages
@@ -310,7 +342,12 @@ document.addEventListener("DOMContentLoaded", () => {
             actionCell.appendChild(detailButton);
 
             row.appendChild(actionCell);
-
+            row.style.cursor = "pointer";
+            row.title = "Click to view task details";
+            row.addEventListener("click", event => {
+                if (event.target.closest("button, a, input, select, textarea")) return;
+                openTaskDetail(id);
+            });
             tableBody.appendChild(row);
 
         });
@@ -338,22 +375,29 @@ document.addEventListener("DOMContentLoaded", () => {
     // Open task details
     // ------------------------------------
 
-    async function openTaskDetail(taskId) {
+    async function openTaskDetail(taskId, silent = false) {
 
         currentTaskId = taskId;
 
+        if (detailPollTimer) {
+            clearTimeout(detailPollTimer);
+            detailPollTimer = null;
+        }
+
         detailPanel.hidden = false;
 
-        detailPanel.scrollIntoView({
-            behavior: "smooth"
-        });
+        if (!silent) {
+            detailPanel.scrollIntoView({
+                behavior: "smooth"
+            });
 
-        document.getElementById("detailComponents").innerHTML =
-            "Loading...";
+            document.getElementById("detailComponents").innerHTML =
+                "Loading...";
 
-        document.getElementById("detailSource").innerHTML = "";
+            document.getElementById("detailSource").innerHTML = "";
 
-        document.getElementById("detailAudit").innerHTML = "";
+            document.getElementById("detailAudit").innerHTML = "";
+        }
 
         try {
 
@@ -366,6 +410,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const task = data.task || data;
 
             renderTaskDetail(task);
+
+            if (task.status === "processing" && !detailPanel.hidden) {
+                detailPollTimer = setTimeout(
+                    () => openTaskDetail(taskId, true),
+                    2000
+                );
+            }
 
         } catch (error) {
 
@@ -420,6 +471,28 @@ document.addEventListener("DOMContentLoaded", () => {
             "Review Status",
             getReviewLabel(reviewStatus)
         );
+
+        appendInfo(
+            basicInfo,
+            "Current Stage",
+            getProgressLabel(task.progress_stage)
+        );
+
+        const progressTotal = Number(task.progress_total || 0);
+        const progressUnit = task.progress_stage === "embedding_pdf"
+            ? " parent blocks"
+            : (task.progress_stage === "extracting" ? " parameters" : "");
+        appendInfo(
+            basicInfo,
+            "Progress",
+            progressTotal > 0
+                ? `${Number(task.progress_current || 0)} / ${progressTotal}${progressUnit}`
+                : (task.progress_stage === "done" ? "Completed" : "-")
+        );
+
+        if (task.progress_message) {
+            appendInfo(basicInfo, "Progress Message", task.progress_message);
+        }
 
         appendInfo(
             basicInfo,
@@ -561,7 +634,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const info = document.createElement("p");
 
             info.textContent =
-                `Manufacturer: ${component.manufacturer || "-"} | Category: ${component.category || "-"}`;
+                `Manufacturer: ${component.manufacturer || "-"} | Category: ${getCategoryDisplayName(component.category) || "-"}`;
 
             card.appendChild(info);
 
@@ -574,15 +647,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 table.className = "task-table";
 
                 const thead = document.createElement("thead");
-
-                thead.innerHTML = `
-                    <tr>
-                        <th>Parameter Name</th>
-                        <th>Parameter Value</th>
-                        <th>Unit</th>
-                        <th>Confidence</th>
-                    </tr>
-                `;
+                const showConfidence = canViewConfidence();
+                const headers = [
+                    "Parameter Name",
+                    "Parameter Value",
+                    "Unit",
+                    ...(showConfidence ? ["Confidence"] : []),
+                    "Review Status"
+                ];
+                thead.innerHTML = `<tr>${headers.map(label => `<th>${label}</th>`).join("")}</tr>`;
 
                 table.appendChild(thead);
 
@@ -600,9 +673,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     [
                         parameter.name,
-                        value,
-                        parameter.unit || "-",
-                        parameter.confidence ?? "-"
+                        getDisplayValue(value, parameter.unit),
+                        getUnitDisplay(value, parameter.unit) || "-",
+                        ...(showConfidence ? [parameter.confidence ?? "-"] : []),
+                        parameter.review_status || "-"
                     ].forEach(item => {
 
                         const cell = document.createElement("td");
@@ -626,6 +700,14 @@ document.addEventListener("DOMContentLoaded", () => {
             container.appendChild(card);
 
         });
+
+        if (components.length) {
+            const note = document.createElement("p");
+            note.className = "review-notice";
+            note.textContent =
+                "These are the extracted results. They are visible before and after audit; approval only controls whether they are published to component_parameter.";
+            container.appendChild(note);
+        }
 
     }
 
@@ -811,7 +893,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .addEventListener("click", async () => {
 
             if (currentTaskId === null) return;
-            if (!confirm("Delete this extraction task? This cannot be undone.")) {
+            if (!(await confirmDialog("Delete this extraction task? This cannot be undone.", "Delete Task", "Delete"))) {
                 return;
             }
 
@@ -1013,6 +1095,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("closeDetail")
         .addEventListener("click", () => {
+
+            if (detailPollTimer) {
+                clearTimeout(detailPollTimer);
+                detailPollTimer = null;
+            }
 
             detailPanel.hidden = true;
 

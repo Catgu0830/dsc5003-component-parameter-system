@@ -16,15 +16,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     async function loadCurrentUser() {
-        const cached = localStorage.getItem("currentUser");
-        if (cached) {
-            try { currentUser = JSON.parse(cached); } catch { currentUser = null; }
-        }
-        if (!currentUser || !currentUser.role) {
-            const response = await apiRequest("/api/auth/me");
-            currentUser = response.data;
-            localStorage.setItem("currentUser", JSON.stringify(currentUser));
-        }
+        const response = await apiRequest("/api/auth/me");
+        currentUser = response.data;
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
     }
 
     async function loadManufacturers() {
@@ -48,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             body.innerHTML = '<tr><td colspan="5">No manufacturers found.</td></tr>';
             return;
         }
-        const canEdit = currentUser.role === "admin" || currentUser.role === "auditor";
+        const canEdit = currentUser.role === "admin";
         const canDelete = currentUser.role === "admin";
         items.forEach(item => {
             const row = document.createElement("tr");

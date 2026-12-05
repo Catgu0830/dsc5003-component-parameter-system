@@ -138,13 +138,6 @@
 
                 <button
                     class="tab-button"
-                    data-tab="urlPanel"
-                >
-                    URL Extraction
-                </button>
-
-                <button
-                    class="tab-button"
                     data-tab="manualPanel"
                 >
                     Manual Entry
@@ -219,6 +212,28 @@
 
                 </div>
 
+                <div class="form-group">
+
+                    <label for="fileTargetParameters">
+                        Target parameters
+                    </label>
+
+                    <textarea
+                        id="fileTargetParameters"
+                        class="target-parameters"
+                        rows="3"
+                        placeholder="One or more parameters, e.g. Voltage, Current, Package"
+                        required
+                    ></textarea>
+
+                    <div id="fileParameterSuggestions" class="parameter-suggestions" aria-label="Suggested target parameters"></div>
+
+                    <p class="panel-description">
+                        Required for PDF extraction. Enter one or more parameter names, one per line or comma-separated. All listed parameters are submitted together in this task. Custom names are added to the parameter dictionary.
+                    </p>
+
+                </div>
+
                 <!-- File Upload Notes -->
                 <div class="file-tips">
 
@@ -241,62 +256,6 @@
                     class="primary-button submit-extraction"
                 >
                     Upload and Start Extraction
-                </button>
-
-            </form>
-
-        </section>
-
-        <!-- URL Extraction -->
-        <section
-            id="urlPanel"
-            class="content-card extraction-panel"
-            hidden
-        >
-
-            <h2>Web URL Extraction</h2>
-
-            <p class="panel-description">
-                Enter a publicly accessible datasheet URL. The system will attempt to retrieve and process its content.
-            </p>
-
-            <form id="urlForm">
-
-                <div class="form-group">
-
-                    <label for="sourceUrl">
-                        Datasheet URL
-                    </label>
-
-                    <input
-                        type="url"
-                        id="sourceUrl"
-                        placeholder="https://example.com/datasheet"
-                        required
-                    >
-
-                </div>
-
-                <div class="file-tips">
-
-                    <p>Important Notes:</p>
-
-                    <ul>
-                        <li>Enter a valid HTTP or HTTPS URL.</li>
-                        <li>The webpage must allow access by the system.</li>
-                        <li>The system follows robots.txt rules and backend network security restrictions.</li>
-                        <li>The current rule-based extraction mode mainly identifies explicit component models and parameter key-value pairs.</li>
-                    </ul>
-
-                </div>
-
-                <p id="urlMessage" class="form-message"></p>
-
-                <button
-                    type="submit"
-                    class="primary-button submit-extraction"
-                >
-                    Submit URL and Start Extraction
                 </button>
 
             </form>
@@ -410,7 +369,7 @@
 
                             <input
                                 class="parameter-unit"
-                                placeholder="Unit, e.g. V"
+                                placeholder="Unit, e.g. V, MHz"
                             >
 
                             <button
@@ -465,7 +424,7 @@
                         id="batchJson"
                         class="batch-json"
                         rows="12"
-                        placeholder='[{"model":"R-1K","manufacturer":"Yageo","category":"电阻","package":"0603","parameters":[{"name":"Resistance","value":"1k","unit":"Ω"}]}]'
+                        placeholder='[{"model":"R-1K","manufacturer":"Yageo","category":"resistor","package":"0603","parameters":[{"name":"Resistance","value":"1k","unit":"Ω"}]}]'
                         required
                     ></textarea>
                 </div>
@@ -517,6 +476,18 @@
                     <strong>Review Status:</strong>
                     <span id="reviewStatus">-</span>
                 </p>
+
+                <p>
+                    <strong>Current Stage:</strong>
+                    <span id="taskStage">-</span>
+                </p>
+
+                <p>
+                    <strong>Progress:</strong>
+                    <span id="taskProgress">-</span>
+                </p>
+
+                <p id="taskProgressMessage" class="user-info"></p>
 
                 <p>
                     <strong>Task Error:</strong>
