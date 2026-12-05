@@ -23,7 +23,6 @@
 - `../数据库小组项目_v7.drawio`：**当前版本**，可编辑源文件（diagrams.net 打开）
 - `../数据库小组项目_v7.png`：**当前版本**导出图，可直接插入报告；需求规格说明书 v1.7 的图 4-1 用的就是这张
 - `../数据库小组项目_v6.*` / `_v5.*` / `_v4.*` / `_v3.*` / `_v2.*`：历史版本，保留但不再使用
-- `er_diagram/README.md`：布局说明、datasheet 的来由、重新生成方式
 
 v4 的关键变化是补了 **`datasheet`（数据手册）实体**：之前手册只是 `extraction_task.source_hash`
 和 `rag_index.source_hash` 两处各存一份的字符串，没有参照完整性。现在手册按内容哈希唯一登记，
@@ -38,7 +37,6 @@ v4 的关键变化是补了 **`datasheet`（数据手册）实体**：之前手�
 | `rag_index` | 存 `source_hash` + `source_location` | 只留 `datasheet_id`；缓存键仍是 `index_key` |
 | 连线 | 含 1 条非外键虚线 | 全部为实线外键，无虚线 |
 
-生成方式：`python er_diagram/build_er_v7.py`（按规格表生成 drawio 并自行渲染 PNG，本机无需 draw.io 命令行）。
 
 ## 2. 快速开始
 

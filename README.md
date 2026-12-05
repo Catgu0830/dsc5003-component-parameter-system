@@ -17,8 +17,7 @@ DSC5003 数据存储与检索 — Track 1 小组项目。
 │       ├── 04_fts5.sql
 │       ├── init_db.py
 │       ├── verify_core.py
-│       ├── benchmark_demo.py
-│       └── er_diagram/
+│       └── benchmark_demo.py
 ├── .env.example
 ├── main.py
 ├── requirements.txt
