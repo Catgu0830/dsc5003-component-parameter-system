@@ -1,56 +1,78 @@
-# 仓库结构
+# 电子元器件参数自动提取与管理系统
+
+DSC5003 数据存储与检索 — Track 1 小组项目。
+
+## 仓库结构
 
 ```text
 5003_Team_Project/
-├── README.md
-├── .gitignore
-├── backend/                             # Flask + SQLite（13 表、参数级审核）
-│   ├── backend/
-│   │   ├── schema.sql                   # 与 Database/db/01_schema.sql 一致
-│   │   ├── seed_catalog.sql             # 类别/参数词典
-│   │   ├── auth.py                      # 无状态 Token、登录/注册
-│   │   ├── tasks.py                     # 任务、上传、提取结果
-│   │   ├── audit.py                     # 参数级审核
-│   │   ├── components.py                # 查询/筛选/对比/管理
-│   │   ├── exports.py                   # CSV/XLSX/JSON 导出
-│   │   └── ...
-│   ├── tests/                           # 13 表核心流程测试
-│   ├── examples/                        # 示例 PDF/CSV/XLSX
+├── Code/
+│   ├── backend/                  # Flask API、提取 Worker、审核、RAG
+│   ├── frontend/                 # HTML / CSS / JavaScript 页面
+│   ├── database/
+│   │   └── db/                   # SQLite 建库脚本、验收、ER 图
+│   │       ├── 00_reset.sql
+│   │       ├── 01_schema.sql
+│   │       ├── 02_seed.sql
+│   │       ├── 03_queries.sql
+│   │       ├── 04_fts5.sql
+│   │       ├── init_db.py
+│   │       ├── verify_core.py
+│   │       ├── benchmark_demo.py
+│   │       └── er_diagram/
+│   ├── validation/
+│   ├── main.py
 │   ├── run.py
-│   └── README.md
-├── frontend/                            # 原生 HTML/CSS/JS
-│   ├── login.html
-│   ├── register.html
-│   ├── css/
-│   ├── js/
-│   └── pages/                           # dashboard/components/extraction/tasks/
-│                                        # comparison/audit/users/manufacturers/logs
-├── 前端交付-已修改/
-│   ├── frontend/
-│   ├── README-交付说明.txt
-│   └── 前端交付-已修改.zip
-├── 后端交付-已修改/
-│   ├── backend/
-│   ├── README-交付说明.txt
-│   └── 后端交付-已修改.zip
-├── Database/
-│   ├── db/                              # SQLite 数据库脚本与验收
-│   │   ├── 00_reset.sql
-│   │   ├── 01_schema.sql                # 表、约束、索引、视图、触发器
-│   │   ├── 02_seed.sql                  # 演示数据
-│   │   ├── 03_queries.sql               # 示例查询与事务
-│   │   ├── 04_fts5.sql                  # 可选 FTS5 全文索引
-│   │   ├── init_db.py                   # 一键建库
-│   │   ├── verify_core.py               # 核心功能验收
-│   │   ├── README.md                    # 数据库说明
-│   │   └── er_diagram/                  # ER 图 V3 源文件与导出图
-│   │       ├── er_v3.drawio
-│   │       └── er_v3.png
-│   ├── 数据库小组项目.drawio             # 初版 ER 图（历史）
-│   └── 数据库小组项目.drawio.png
-└── 电子元器件参数自动提取系统需求规格说明书/
-    ├── v1.0.docx
-    ├── v1.1.docx
-    ├── v1.2.docx
-    └── v1.3.docx
+│   ├── requirements.txt
+│   ├── requirements-lock.txt
+│   ├── rag_config.json
+│   ├── START_HERE_20261125.txt
+│   └── .env.example
+├── 电子元器件参数自动提取系统需求规格说明书/
+│   ├── v1.0.docx
+│   ├── v1.1.docx
+│   ├── v1.2.docx
+│   └── v1.3.docx
+└── README.md
 ```
+
+## 快速启动
+
+```powershell
+cd Code
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe database\db\init_db.py
+.\.venv\Scripts\python.exe main.py
+```
+
+打开：
+
+```text
+http://127.0.0.1:5000/
+```
+
+演示账号：
+
+```text
+admin   / Passw0rd!
+auditor / Passw0rd!
+user01  / Passw0rd!
+```
+
+## 数据库
+
+当前为 13 张表的 SQLite 模式：
+
+```text
+users, category, manufacturer, component, datasheet,
+parameter_def, parameter_alias, extraction_task, extraction_param,
+component_parameter, audit_log, operation_log, rag_index
+```
+
+数据库文件 `demo.db` 为本地生成物，不提交到仓库；通过 `init_db.py` 生成。
+
+## RAG 配置
+
+`Code/rag_config.json` 中 `api_key` 默认为空。需要 RAG 时填入自己的
+API Key，或使用环境变量 `DASHSCOPE_API_KEY`；不要把真实 Key 提交到仓库。

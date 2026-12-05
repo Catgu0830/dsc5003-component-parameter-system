@@ -20,9 +20,25 @@
 
 与 `01_schema.sql` 一致的 ER 图（Crow's Foot）已经生成：
 
-- `er_diagram/er_v3.drawio`：当前 V3 可编辑源文件（diagrams.net 打开）
-- `er_diagram/er_v3.png`：当前 V3 导出图，可直接插入报告
-- `er_diagram/README.md`：旧图 → 新图对照、报告放置建议、重新生成方式
+- `../数据库小组项目_v7.drawio`：**当前版本**，可编辑源文件（diagrams.net 打开）
+- `../数据库小组项目_v7.png`：**当前版本**导出图，可直接插入报告；需求规格说明书 v1.7 的图 4-1 用的就是这张
+- `../数据库小组项目_v6.*` / `_v5.*` / `_v4.*` / `_v3.*` / `_v2.*`：历史版本，保留但不再使用
+- `er_diagram/README.md`：布局说明、datasheet 的来由、重新生成方式
+
+v4 的关键变化是补了 **`datasheet`（数据手册）实体**：之前手册只是 `extraction_task.source_hash`
+和 `rag_index.source_hash` 两处各存一份的字符串，没有参照完整性。现在手册按内容哈希唯一登记，
+任务和索引都通过 `datasheet_id` 指向它：
+
+| 项 | v3 | v4 |
+|---|---|---|
+| 表数量 | 12 张，`rag_index` 靠虚线挂任务 | 13 张，新增 `datasheet` |
+| 外键 | 15 条 | 17 条（+ `component.datasheet_id`、`rag_index.datasheet_id`） |
+| `datasheet` | — | 新增；元器件通过 `component.datasheet_id` 指向描述它的手册（1 手册 : N 器件） |
+| `extraction_task` | 存 `source_hash` | 不再存文档字段；只挂 `component_id`（元器件解析后即建立） |
+| `rag_index` | 存 `source_hash` + `source_location` | 只留 `datasheet_id`；缓存键仍是 `index_key` |
+| 连线 | 含 1 条非外键虚线 | 全部为实线外键，无虚线 |
+
+生成方式：`python er_diagram/build_er_v7.py`（按规格表生成 drawio 并自行渲染 PNG，本机无需 draw.io 命令行）。
 
 ## 2. 快速开始
 
@@ -66,16 +82,16 @@ python verify_core.py
 | `users` | 用户与角色 | `username` 唯一；`role` CHECK；`is_active` |
 | `category` | 器件类别字典 | `name` 唯一 |
 | `manufacturer` | 厂商 | `name` 唯一；`short_name` |
-| `component` | 元器件 | `UNIQUE(manufacturer_id, model)`；`datasheet_id`；`package` |
-| `datasheet` | 数据手册 | `source_hash` 唯一；`page_count` CHECK |
+| `component` | 元器件 | `UNIQUE(manufacturer_id, model)`；`datasheet_id` 指回手册；`package` |
+| `datasheet` | 数据手册（一个文件一行） | `source_hash` 唯一；`page_count` CHECK |
 | `parameter_def` | 参数名字典（标准名/单位/类型） | `canonical_name` 唯一 |
 | `parameter_alias` | 参数别名（Voltage/V/工作电压） | `alias` 全局唯一 |
-| `extraction_task` | 提取任务（只存作业状态） | 状态机 CHECK；`retry_count` |
+| `extraction_task` | 提取任务（只存作业状态） | 状态机 CHECK；`retry_count`；`component_id` 可空 |
 | `extraction_param` | 提取结果（审核对象） | 一条记录一个参数；`review_status` |
 | `component_parameter` | 正式参数（当前有效值；提取来源须审核通过） | PK `(component_id, parameter_id)`；`source_extraction_param_id` 指回提取结果 |
 | `audit_log` | 审核日志（只追加） | 指向 `extraction_param`；只能 auditor 写入 |
 | `operation_log` | 通用操作日志 | 登录/上传/审核/删除/导出 |
-| `rag_index` | RAG 索引地址缓存 | `index_key` 唯一；`datasheet_id` |
+| `rag_index` | RAG 索引缓存（只存地址与元数据） | `index_key` 唯一；`datasheet_id` 外键 |
 
 > `saved_filter`（FR-39，低优先级）已按讨论删除，先保证核心功能。
 
@@ -140,7 +156,7 @@ python verify_core.py
 | `User` | `users` | `password` → `password_hash`；新增 `is_active`、`last_login_time` |
 | `Manufacturer` | `manufacturer` | 新增 `short_name`；`name` 唯一 |
 | `Component` | `component` | 新增 `package`、`category_id`、`description`、`updated_time`；型号厂商内唯一 |
-| `Extraction_task` | `extraction_task` | 去掉 `action/action_time` 和任务级审核状态；新增 `retry_count`、`source_hash`、`extracted_*` |
+| `Extraction_task` | `extraction_task` | 去掉 `action/action_time` 和任务级审核状态；新增 `retry_count`、`datasheet_id`、`extracted_*` |
 | `Parameters` | `component_parameter` | 值拆成 `value_num/unit/value_text`；`source_extraction_param_id` 直连提取结果，来源信息回查 |
 | `Audit_log` | `audit_log` | `task_id` → `extraction_param_id`；`user_id` → `auditor_id`；新增 `detail_json` |
 | — | `category` | 新增（DS-03 类别枚举） |
@@ -206,7 +222,7 @@ def delete_component(cid): ...
 3. **审核只插 `audit_log`**，字段是 `extraction_param_id`，不是 `task_id`；不要手工改状态。
 4. 审核员改参数值：只更新 `extraction_param` 且 `review_status='pending'`；审核后触发器会锁住。
 5. 查询“对外可见”的参数一律走 `component_parameter` / `v_approved_parameter`；待审核数据只在审核页查 `extraction_param`。
-6. `source_type` 用固定枚举：`pdf` / `excel` / `csv` / `manual`（`url` 仅保留给历史数据）；任务状态：`pending/processing/success/failed`。
+6. `source_type` 用固定枚举：`pdf` / `url` / `excel` / `csv` / `manual`；任务状态：`pending/processing/success/failed`。
 7. 时间统一按 UTC 写入，前端展示时再 `+8`；SQLite 的 `datetime('now')` 本身就是 UTC。
 8. 演示前备份 `demo.db`（NFR-10），或保留 `02_seed.sql` 随时重建。
 
@@ -239,3 +255,8 @@ def delete_component(cid): ...
 
 其中 `EXPLAIN QUERY PLAN` 的输出确认了范围查询走
 `idx_cp_parameter_value (parameter_id=? AND value_num>? AND value_num<?)`。
+
+## 6. RAG index cache
+
+`rag_index` references the datasheet row (`datasheet_id`) and stores only the embedding/config metadata plus the relative address of the cache file; the fingerprint itself lives on `datasheet.source_hash`. The parent blocks and vectors are stored as `.npz` files under `RAG_INDEX_DIR` (default: `instance/rag_index`), not inside SQLite. Re-running the same PDF reuses the file instead of rebuilding it.
+
