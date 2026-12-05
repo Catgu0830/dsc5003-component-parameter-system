@@ -21,7 +21,6 @@ DSC5003 数据存储与检索 — Track 1 小组项目。
 │       └── er_diagram/
 ├── .env.example
 ├── main.py
-├── run.py
 ├── requirements.txt
 ├── requirements-lock.txt
 ├── rag_config.json

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from flask import current_app, g
 
-SCHEMA_FILE = Path(__file__).with_name("schema.sql")
+SCHEMA_FILE = Path(__file__).resolve().parent.parent / "database" / "db" / "01_schema.sql"
 CATALOG_FILE = Path(__file__).with_name("seed_catalog.sql")
 
 
