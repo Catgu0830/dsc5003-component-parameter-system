@@ -15,7 +15,7 @@ from .rag_config import load_rag_config
 
 
 def create_app(test_config=None):
-    root = Path(__file__).resolve().parent.parent.parent
+    root = Path(__file__).resolve().parent.parent
     load_dotenv(root / ".env")
     rag_config_name = os.getenv("RAG_CONFIG_FILE", "rag_config.json")
     rag_config_path = Path(rag_config_name)
