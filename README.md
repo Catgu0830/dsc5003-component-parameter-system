@@ -1,15 +1,15 @@
-# 电子元器件参数自动提取与管理系统
+# Electronic Component Parameter Extraction and Management System
 
-DSC5003 数据存储与检索 — Track 1 小组项目。
+DSC5003 Storing and Retrieving Data — Track 1 team project.
 
-## 仓库结构
+## Repository layout
 
 ```text
 5003_Team_Project/
-├── backend/                  # Flask API、提取 Worker、审核、RAG
-├── frontend/                 # HTML / CSS / JavaScript 页面
+├── backend/                  # Flask API, extraction worker, review, RAG
+├── frontend/                 # HTML / CSS / JavaScript pages
 ├── database/
-│   └── db/                   # SQLite 建库脚本、验收、ER 图
+│   └── db/                   # SQLite schema, seed data, verification, queries
 │       ├── 00_reset.sql
 │       ├── 01_schema.sql
 │       ├── 02_seed.sql
@@ -24,13 +24,17 @@ DSC5003 数据存储与检索 — Track 1 小组项目。
 ├── requirements-lock.txt
 ├── rag_config.json
 └── 电子元器件参数自动提取系统需求规格说明书/
+    ├── Component Parameter Extraction and Query System_v1.3.docx
     ├── v1.0.docx
     ├── v1.1.docx
     ├── v1.2.docx
     └── v1.3.docx
 ```
 
-## 快速启动
+The requirements specification folder contains the Chinese versions v1.0–v1.3
+and the English version of v1.3.
+
+## Quick start
 
 ```powershell
 python -m venv .venv
@@ -39,13 +43,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-打开：
+Open:
 
 ```text
 http://127.0.0.1:5000/
 ```
 
-演示账号：
+Demo accounts:
 
 ```text
 admin   / Passw0rd!
@@ -53,9 +57,9 @@ auditor / Passw0rd!
 user01  / Passw0rd!
 ```
 
-## 数据库
+## Database
 
-当前为 13 张表的 SQLite 模式：
+The current database uses a 13-table SQLite schema:
 
 ```text
 users, category, manufacturer, component, datasheet,
@@ -63,9 +67,11 @@ parameter_def, parameter_alias, extraction_task, extraction_param,
 component_parameter, audit_log, operation_log, rag_index
 ```
 
-`database/db/demo.db` 是本地生成物，不提交到仓库；通过 `init_db.py` 生成。
+`database/db/demo.db` is a local generated file and is not committed.
+Run `database/db/init_db.py` to create it.
 
-## RAG 配置
+## RAG configuration
 
-`rag_config.json` 中 `api_key` 默认为空。需要 RAG 时填入自己的 API Key，
-或使用环境变量 `DASHSCOPE_API_KEY`；不要把真实 Key 提交到仓库。
+The `api_key` in `rag_config.json` is empty by default. To use RAG, provide
+your own API key or set the `DASHSCOPE_API_KEY` environment variable. Never
+commit a real API key.
