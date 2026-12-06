@@ -23,7 +23,7 @@ DSC5003 Storing and Retrieving Data — Track 1 team project.
 ├── requirements.txt
 ├── requirements-lock.txt
 ├── rag_config.json
-└── 电子元器件参数自动提取系统需求规格说明书/
+└── requirements-specification/
     ├── Component Parameter Extraction and Query System_v1.3.docx
     ├── v1.0.docx
     ├── v1.1.docx
